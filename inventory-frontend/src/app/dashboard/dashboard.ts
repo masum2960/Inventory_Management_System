@@ -5,12 +5,17 @@ import { HttpClient } from '@angular/common/http';
 import { forkJoin } from 'rxjs';
 import { Auth } from '../services/auth';
 
+/** Represents a horizontal dashboard chart bar. */
 interface ChartBar {
+  /** Label displayed beside the chart. */
   name: string;
+  /** Numeric value represented by the chart. */
   value: number;
+  /** Percentage width of the chart bar. */
   width: number;
 }
 
+/** Displays inventory statistics, stock alerts, sales and batch expiry information. */
 @Component({
   selector: 'app-dashboard',
   imports: [CommonModule],
@@ -19,29 +24,49 @@ interface ChartBar {
 })
 export class Dashboard implements OnInit {
 
+  /** Emits the selected product identifier. */
   @Output() stockProductClick = new EventEmitter<string>();
+  /** Emits the requested dashboard destination. */
+  @Output() pageClick = new EventEmitter<string>();
 
+  /** Total number of product records. */
   totalProducts = 0;
+  /** Total number of categories. */
   totalCategories = 0;
+  /** Total number of suppliers. */
   totalSuppliers = 0;
+  /** Number of low-stock products. */
   lowStockCount = 0;
 
+  /** Total quantity of inventory units. */
   totalUnits = 0;
+  /** Total stock value at retail prices. */
   totalStockValue = 0;
+  /** Total stock value at available cost prices. */
   totalCostValue = 0;
+  /** Indicates whether cost information is available. */
   hasCostData = false;
+  /** Number of products with zero stock. */
   outOfStockCount = 0;
+  /** Number of suppliers currently on hold. */
   suppliersOnHold = 0;
 
+  /** Chart data grouped by category. */
   categoryChart: ChartBar[] = [];
+  /** Chart data grouped by warehouse. */
   warehouseChart: ChartBar[] = [];
 
+  /** Products returned by the low-stock endpoint. */
   lowStockProducts: any[] = [];
+  /** Selected products displayed in the gallery. */
   galleryProducts: any[] = [];
 
+  /** Current low-stock table page. */
   lowStockPage = 1;
+  /** Number of low-stock records per page. */
   lowStockPageSize = 8;
 
+  /** Returns low-stock records for the current page. */
   get pagedLowStockProducts() {
     const start = (this.lowStockPage - 1) * this.lowStockPageSize;
 
@@ -51,6 +76,7 @@ export class Dashboard implements OnInit {
     );
   }
 
+  /** Returns the total number of low-stock pages. */
   get lowStockTotalPages() {
     return Math.max(
       1,
@@ -58,35 +84,48 @@ export class Dashboard implements OnInit {
     );
   }
 
+  /** Moves to the previous low-stock page. */
   previousLowStockPage() {
     if (this.lowStockPage > 1) {
       this.lowStockPage--;
     }
   }
 
+  /** Moves to the next low-stock page. */
   nextLowStockPage() {
     if (this.lowStockPage < this.lowStockTotalPages) {
       this.lowStockPage++;
     }
   }
 
+  /** Most recent inventory stock movements. */
   recentMovements: any[] = [];
 
   // Sales by Supplier
+  /** Start date of the supplier sales filter. */
   salesFromDate = '';
+  /** End date of the supplier sales filter. */
   salesToDate = '';
+  /** Aggregated sales grouped by supplier. */
   salesBySupplier: any[] = [];
+  /** Recorded sales movements used for calculations. */
   salesRecords: any[] = [];
 
   // Batch expiry
+  /** Received stock records containing batch information. */
   batchRecords: any[] = [];
+  /** Batches approaching their expiry date. */
   expiringBatches: any[] = [];
+  /** Selected upcoming expiry period in days. */
   expiryDays = '365';
 
   // Sales pagination
+  /** Current supplier sales page. */
   salesPage = 1;
+  /** Number of supplier sales records per page. */
   salesPageSize = 6;
 
+  /** Returns supplier sales for the current page. */
   get pagedSalesBySupplier() {
     const start = (this.salesPage - 1) * this.salesPageSize;
 
@@ -96,6 +135,7 @@ export class Dashboard implements OnInit {
     );
   }
 
+  /** Returns the total number of supplier sales pages. */
   get salesTotalPages() {
     return Math.max(
       1,
@@ -103,21 +143,31 @@ export class Dashboard implements OnInit {
     );
   }
 
+  /** Moves to the previous sales page. */
   previousSalesPage() {
     if (this.salesPage > 1) {
       this.salesPage--;
     }
   }
 
+  /** Moves to the next sales page. */
   nextSalesPage() {
     if (this.salesPage < this.salesTotalPages) {
       this.salesPage++;
     }
   }
 
+  /** Indicates whether dashboard data is loading. */
   loading = true;
+  /** Displays dashboard loading errors. */
   errorMessage = '';
 
+  /**
+   * Initialises the dashboard dependencies.
+   * @param http Angular HTTP client.
+   * @param auth Authentication service.
+   * @param cdr Angular change detector.
+   */
   constructor(
     private http: HttpClient,
     private auth: Auth,
@@ -125,6 +175,11 @@ export class Dashboard implements OnInit {
   ) { }
 
 
+  /**
+   * Determines whether a product is available, low in stock or out of stock.
+   * @param product Selected product record.
+   * @returns Product stock status.
+   */
   getProductStockStatus(product: any): string {
     const quantity = Number(product?.stock?.quantity ?? 0);
 
@@ -150,6 +205,11 @@ export class Dashboard implements OnInit {
 
 
 
+  /**
+   * Returns the local SVG illustration for a product.
+   * @param product Selected product record.
+   * @returns Product image path.
+   */
   getProductImage(product: any): string {
     const id = String(product?.product_id ?? '').trim();
     const number = Number(id.slice(1));
@@ -162,6 +222,11 @@ export class Dashboard implements OnInit {
   }
 
 
+/**
+ * Applies a fallback illustration when an image fails to load.
+ * @param event Image error event.
+ * @param product Selected product record.
+ */
 onProductImageError(event: Event, product: any) {
   const image = event.target as HTMLImageElement;
 
@@ -188,10 +253,12 @@ onProductImageError(event: Event, product: any) {
   image.src = `/products/fallback-${fallback}.svg`;
 }
 
+/** Loads dashboard information when the component starts. */
 ngOnInit() {
   this.loadDashboard();
 }
 
+/** Retrieves categories, suppliers and low-stock information from the API. */
 loadDashboard() {
   if (!this.auth.isLoggedIn()) {
     this.errorMessage = 'Please log in first.';
@@ -253,6 +320,11 @@ loadDashboard() {
   });
 }
 
+/**
+ * Retrieves product pages for dashboard calculations.
+ * @param page Requested page number.
+ * @param allProducts Previously retrieved products.
+ */
 loadProducts(page: number, allProducts: any[]) {
   this.http.get<any>(
     '/api/v1.0/products',
@@ -288,6 +360,10 @@ loadProducts(page: number, allProducts: any[]) {
   });
 }
 
+/**
+ * Calculates inventory statistics, charts, sales and batch information.
+ * @param products Product records used for calculations.
+ */
 calculateDashboard(products: any[]) {
   this.totalProducts = products.length;
 
@@ -487,6 +563,12 @@ calculateDashboard(products: any[]) {
 }
 
 // Create horizontal bar graphs
+/**
+ * Creates sorted horizontal chart bars.
+ * @param counts Chart labels and values.
+ * @param limit Maximum number of displayed bars.
+ * @returns Calculated chart data.
+ */
 createChart(
   counts: Record<string, number>,
   limit: number
@@ -508,6 +590,7 @@ createChart(
 }
 
 // Calculate Sales by Supplier
+/** Filters sales by date and calculates supplier totals. */
 updateSalesBySupplier() {
   this.salesPage = 1;
 
@@ -558,6 +641,7 @@ updateSalesBySupplier() {
 }
 
 // Filter expiring batches
+/** Filters batches within the selected upcoming expiry period. */
 updateExpiringBatches() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);

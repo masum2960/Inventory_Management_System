@@ -2,6 +2,7 @@ import { Component, ChangeDetectorRef, Output, EventEmitter } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../services/auth';
 
+/** Handles user login and navigation to registration. */
 @Component({
   selector: 'app-login',
   imports: [FormsModule],
@@ -10,23 +11,35 @@ import { Auth } from '../services/auth';
 })
 export class Login {
 
+  /** Username entered in the login form. */
   username = '';
+  /** Password entered in the login form. */
   password = '';
+  /** Feedback from the login operation. */
   message = '';
+  /** Indicates whether authentication is running. */
   loading = false;
 
+  /** Emits a request to open registration. */
   @Output() registerClick = new EventEmitter<void>();
 
+/** Notifies the parent component to display registration. */
 openRegister() {
   this.registerClick.emit();
 }
 
+  /**
+   * Initialises login dependencies.
+   * @param auth Authentication service.
+   * @param cdr Angular change detector.
+   */
   constructor(
   private auth: Auth,
   private cdr: ChangeDetectorRef
 ) {}
 
   
+/** Authenticates the user and stores the returned role. */
 login() {
   if (this.loading) {
     return;

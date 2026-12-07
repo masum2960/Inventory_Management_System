@@ -1,0 +1,1113 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>InventoryHub Documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">InventoryHub Documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  ChartBar</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/dashboard/dashboard.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Represents a horizontal dashboard chart bar.</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#name" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">name</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#value" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">value</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#width" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">width</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="name"></a>
+                                <span class="name "><b>name</b>
+                                    <a href="#name">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>name:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/dashboard/dashboard.ts:11</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Label displayed beside the chart.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="value"></a>
+                                <span class="name "><b>value</b>
+                                    <a href="#value">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>value:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/dashboard/dashboard.ts:13</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Numeric value represented by the chart.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="width"></a>
+                                <span class="name "><b>width</b>
+                                    <a href="#width">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>width:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/dashboard/dashboard.ts:15</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Percentage width of the chart bar.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CommonModule } from &#x27;@angular/common&#x27;;
+import { Component, OnInit, ChangeDetectorRef, EventEmitter, Output } from &#x27;@angular/core&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { forkJoin } from &#x27;rxjs&#x27;;
+import { Auth } from &#x27;../services/auth&#x27;;
+
+/** Represents a horizontal dashboard chart bar. */
+interface ChartBar {
+  /** Label displayed beside the chart. */
+  name: string;
+  /** Numeric value represented by the chart. */
+  value: number;
+  /** Percentage width of the chart bar. */
+  width: number;
+}
+
+/** Displays inventory statistics, stock alerts, sales and batch expiry information. */
+@Component({
+  selector: &#x27;app-dashboard&#x27;,
+  imports: [CommonModule],
+  templateUrl: &#x27;./dashboard.html&#x27;,
+  styleUrl: &#x27;./dashboard.css&#x27;
+})
+export class Dashboard implements OnInit {
+
+  /** Emits the selected product identifier. */
+  @Output() stockProductClick &#x3D; new EventEmitter&lt;string&gt;();
+  /** Emits the requested dashboard destination. */
+  @Output() pageClick &#x3D; new EventEmitter&lt;string&gt;();
+
+  /** Total number of product records. */
+  totalProducts &#x3D; 0;
+  /** Total number of categories. */
+  totalCategories &#x3D; 0;
+  /** Total number of suppliers. */
+  totalSuppliers &#x3D; 0;
+  /** Number of low-stock products. */
+  lowStockCount &#x3D; 0;
+
+  /** Total quantity of inventory units. */
+  totalUnits &#x3D; 0;
+  /** Total stock value at retail prices. */
+  totalStockValue &#x3D; 0;
+  /** Total stock value at available cost prices. */
+  totalCostValue &#x3D; 0;
+  /** Indicates whether cost information is available. */
+  hasCostData &#x3D; false;
+  /** Number of products with zero stock. */
+  outOfStockCount &#x3D; 0;
+  /** Number of suppliers currently on hold. */
+  suppliersOnHold &#x3D; 0;
+
+  /** Chart data grouped by category. */
+  categoryChart: ChartBar[] &#x3D; [];
+  /** Chart data grouped by warehouse. */
+  warehouseChart: ChartBar[] &#x3D; [];
+
+  /** Products returned by the low-stock endpoint. */
+  lowStockProducts: any[] &#x3D; [];
+  /** Selected products displayed in the gallery. */
+  galleryProducts: any[] &#x3D; [];
+
+  /** Current low-stock table page. */
+  lowStockPage &#x3D; 1;
+  /** Number of low-stock records per page. */
+  lowStockPageSize &#x3D; 8;
+
+  /** Returns low-stock records for the current page. */
+  get pagedLowStockProducts() {
+    const start &#x3D; (this.lowStockPage - 1) * this.lowStockPageSize;
+
+    return this.lowStockProducts.slice(
+      start,
+      start + this.lowStockPageSize
+    );
+  }
+
+  /** Returns the total number of low-stock pages. */
+  get lowStockTotalPages() {
+    return Math.max(
+      1,
+      Math.ceil(this.lowStockProducts.length / this.lowStockPageSize)
+    );
+  }
+
+  /** Moves to the previous low-stock page. */
+  previousLowStockPage() {
+    if (this.lowStockPage &gt; 1) {
+      this.lowStockPage--;
+    }
+  }
+
+  /** Moves to the next low-stock page. */
+  nextLowStockPage() {
+    if (this.lowStockPage &lt; this.lowStockTotalPages) {
+      this.lowStockPage++;
+    }
+  }
+
+  /** Most recent inventory stock movements. */
+  recentMovements: any[] &#x3D; [];
+
+  // Sales by Supplier
+  /** Start date of the supplier sales filter. */
+  salesFromDate &#x3D; &#x27;&#x27;;
+  /** End date of the supplier sales filter. */
+  salesToDate &#x3D; &#x27;&#x27;;
+  /** Aggregated sales grouped by supplier. */
+  salesBySupplier: any[] &#x3D; [];
+  /** Recorded sales movements used for calculations. */
+  salesRecords: any[] &#x3D; [];
+
+  // Batch expiry
+  /** Received stock records containing batch information. */
+  batchRecords: any[] &#x3D; [];
+  /** Batches approaching their expiry date. */
+  expiringBatches: any[] &#x3D; [];
+  /** Selected upcoming expiry period in days. */
+  expiryDays &#x3D; &#x27;365&#x27;;
+
+  // Sales pagination
+  /** Current supplier sales page. */
+  salesPage &#x3D; 1;
+  /** Number of supplier sales records per page. */
+  salesPageSize &#x3D; 6;
+
+  /** Returns supplier sales for the current page. */
+  get pagedSalesBySupplier() {
+    const start &#x3D; (this.salesPage - 1) * this.salesPageSize;
+
+    return this.salesBySupplier.slice(
+      start,
+      start + this.salesPageSize
+    );
+  }
+
+  /** Returns the total number of supplier sales pages. */
+  get salesTotalPages() {
+    return Math.max(
+      1,
+      Math.ceil(this.salesBySupplier.length / this.salesPageSize)
+    );
+  }
+
+  /** Moves to the previous sales page. */
+  previousSalesPage() {
+    if (this.salesPage &gt; 1) {
+      this.salesPage--;
+    }
+  }
+
+  /** Moves to the next sales page. */
+  nextSalesPage() {
+    if (this.salesPage &lt; this.salesTotalPages) {
+      this.salesPage++;
+    }
+  }
+
+  /** Indicates whether dashboard data is loading. */
+  loading &#x3D; true;
+  /** Displays dashboard loading errors. */
+  errorMessage &#x3D; &#x27;&#x27;;
+
+  /**
+   * Initialises the dashboard dependencies.
+   * @param http Angular HTTP client.
+   * @param auth Authentication service.
+   * @param cdr Angular change detector.
+   */
+  constructor(
+    private http: HttpClient,
+    private auth: Auth,
+    private cdr: ChangeDetectorRef
+  ) { }
+
+
+  /**
+   * Determines whether a product is available, low in stock or out of stock.
+   * @param product Selected product record.
+   * @returns Product stock status.
+   */
+  getProductStockStatus(product: any): string {
+    const quantity &#x3D; Number(product?.stock?.quantity ?? 0);
+
+    const minimum &#x3D; Number(
+      product?.stock?.minimum_level ??
+      product?.stock?.min_level ??
+      product?.stock?.reorder_level ??
+      product?.reorder_level ??
+      0
+    );
+
+    if (quantity &lt;&#x3D; 0) {
+      return &#x27;out&#x27;;
+    }
+
+    if (minimum &gt; 0 &amp;&amp; quantity &lt;&#x3D; minimum) {
+      return &#x27;low&#x27;;
+    }
+
+    return &#x27;ok&#x27;;
+  }
+
+
+
+
+  /**
+   * Returns the local SVG illustration for a product.
+   * @param product Selected product record.
+   * @returns Product image path.
+   */
+  getProductImage(product: any): string {
+    const id &#x3D; String(product?.product_id ?? &#x27;&#x27;).trim();
+    const number &#x3D; Number(id.slice(1));
+
+    if (/^P\d{3}$/.test(id) &amp;&amp; number &gt;&#x3D; 1 &amp;&amp; number &lt;&#x3D; 100) {
+      return &#x60;/products/${id}.svg&#x60;;
+    }
+
+    return &#x27;/products/fallback-default.svg&#x27;;
+  }
+
+
+/**
+ * Applies a fallback illustration when an image fails to load.
+ * @param event Image error event.
+ * @param product Selected product record.
+ */
+onProductImageError(event: Event, product: any) {
+  const image &#x3D; event.target as HTMLImageElement;
+
+  if (image.dataset[&#x27;fallbackApplied&#x27;] &#x3D;&#x3D;&#x3D; &#x27;true&#x27;) return;
+
+  image.dataset[&#x27;fallbackApplied&#x27;] &#x3D; &#x27;true&#x27;;
+
+  const category &#x3D; typeof product?.category &#x3D;&#x3D;&#x3D; &#x27;object&#x27;
+    ? product.category?.name
+    : product?.category;
+
+  const fallbackByCategory: Record&lt;string, string&gt; &#x3D; {
+    &#x27;Computer Accessories&#x27;: &#x27;computer&#x27;,
+    &#x27;Networking &amp; Cables&#x27;: &#x27;network&#x27;,
+    &#x27;Office Furniture&#x27;: &#x27;furniture&#x27;,
+    &#x27;Stationery&#x27;: &#x27;stationery&#x27;,
+    &#x27;Printing &amp; Paper&#x27;: &#x27;paper&#x27;,
+    &#x27;Workplace Essentials&#x27;: &#x27;essentials&#x27;
+  };
+
+  const fallback &#x3D;
+    fallbackByCategory[String(category ?? &#x27;&#x27;)] ?? &#x27;default&#x27;;
+
+  image.src &#x3D; &#x60;/products/fallback-${fallback}.svg&#x60;;
+}
+
+/** Loads dashboard information when the component starts. */
+ngOnInit() {
+  this.loadDashboard();
+}
+
+/** Retrieves categories, suppliers and low-stock information from the API. */
+loadDashboard() {
+  if (!this.auth.isLoggedIn()) {
+    this.errorMessage &#x3D; &#x27;Please log in first.&#x27;;
+    this.loading &#x3D; false;
+    return;
+  }
+
+  this.loading &#x3D; true;
+  this.errorMessage &#x3D; &#x27;&#x27;;
+
+  const headers &#x3D; this.auth.getAuthHeaders();
+
+  forkJoin({
+    categories: this.http.get&lt;any[]&gt;(
+      &#x27;/api/v1.0/categories&#x27;,
+      { headers }
+    ),
+    suppliers: this.http.get&lt;any[]&gt;(
+      &#x27;/api/v1.0/suppliers&#x27;,
+      { headers }
+    ),
+    lowStock: this.http.get&lt;any&gt;(
+      &#x27;/api/v1.0/products/low-stock&#x27;,
+      { headers }
+    )
+  }).subscribe({
+    next: (data) &#x3D;&gt; {
+      this.totalCategories &#x3D; data.categories.length;
+      this.totalSuppliers &#x3D; data.suppliers.length;
+
+      const lowStock &#x3D; data.lowStock;
+
+      this.lowStockProducts &#x3D; Array.isArray(lowStock)
+        ? lowStock
+        : lowStock.products ??
+        lowStock.low_stock_products ??
+        lowStock.low_stock ??
+        lowStock.items ??
+        [];
+
+      this.lowStockCount &#x3D;
+        lowStock.count ?? this.lowStockProducts.length;
+
+      this.suppliersOnHold &#x3D; data.suppliers.filter(
+        (supplier: any) &#x3D;&gt;
+          [&#x27;hold&#x27;, &#x27;on hold&#x27;, &#x27;on_hold&#x27;].includes(
+            String(supplier.status ?? &#x27;&#x27;).toLowerCase()
+          )
+      ).length;
+
+      this.loadProducts(1, []);
+    },
+    error: (error) &#x3D;&gt; {
+      console.error(error);
+      this.errorMessage &#x3D; &#x27;Unable to load dashboard data.&#x27;;
+      this.loading &#x3D; false;
+      this.cdr.markForCheck();
+    }
+  });
+}
+
+/**
+ * Retrieves product pages for dashboard calculations.
+ * @param page Requested page number.
+ * @param allProducts Previously retrieved products.
+ */
+loadProducts(page: number, allProducts: any[]) {
+  this.http.get&lt;any&gt;(
+    &#x27;/api/v1.0/products&#x27;,
+    {
+      params: {
+        pn: page.toString(),
+        ps: &#x27;100&#x27;
+      },
+      headers: this.auth.getAuthHeaders()
+    }
+  ).subscribe({
+    next: (data) &#x3D;&gt; {
+      const products &#x3D; Array.isArray(data)
+        ? data
+        : data.products ?? [];
+
+      const combined &#x3D; [...allProducts, ...products];
+
+      if (products.length &#x3D;&#x3D;&#x3D; 100) {
+        this.loadProducts(page + 1, combined);
+      } else {
+        this.calculateDashboard(combined);
+        this.loading &#x3D; false;
+        this.cdr.markForCheck();
+      }
+    },
+    error: (error) &#x3D;&gt; {
+      console.error(error);
+      this.errorMessage &#x3D; &#x27;Unable to load products.&#x27;;
+      this.loading &#x3D; false;
+      this.cdr.markForCheck();
+    }
+  });
+}
+
+/**
+ * Calculates inventory statistics, charts, sales and batch information.
+ * @param products Product records used for calculations.
+ */
+calculateDashboard(products: any[]) {
+  this.totalProducts &#x3D; products.length;
+
+  const seenCategories &#x3D; new Set&lt;string&gt;();
+
+  this.galleryProducts &#x3D; products.filter(product &#x3D;&gt; {
+    const category &#x3D; typeof product.category &#x3D;&#x3D;&#x3D; &#x27;object&#x27;
+      ? product.category?.name
+      : product.category;
+
+    const name &#x3D; String(category ?? &#x27;Uncategorised&#x27;);
+
+    if (seenCategories.has(name)) return false;
+
+    seenCategories.add(name);
+    return true;
+  }).slice(0, 6);
+
+  this.totalUnits &#x3D; 0;
+  this.totalStockValue &#x3D; 0;
+  this.totalCostValue &#x3D; 0;
+  this.hasCostData &#x3D; false;
+  this.outOfStockCount &#x3D; 0;
+
+  const categoryCounts: Record&lt;string, number&gt; &#x3D; {};
+  const warehouseCounts: Record&lt;string, number&gt; &#x3D; {};
+
+  const warehouseNames: Record&lt;string, string&gt; &#x3D; {
+    &#x27;WH-MAIN&#x27;: &#x27;Leeds Main Warehouse&#x27;,
+    &#x27;WH-OVERFLOW&#x27;: &#x27;Leeds Overflow Store&#x27;,
+    &#x27;WH-SHOP&#x27;: &#x27;Trade Counter&#x27;
+  };
+
+  for (const product of products) {
+    const stock &#x3D; product.stock ?? {};
+    const quantity &#x3D; Number(stock.quantity ?? 0) || 0;
+
+    const price &#x3D; Number(
+      product.price ?? product.pricing?.retail ?? 0
+    ) || 0;
+
+    this.totalUnits +&#x3D; quantity;
+    this.totalStockValue +&#x3D; quantity * price;
+
+    if (quantity &#x3D;&#x3D;&#x3D; 0) {
+      this.outOfStockCount++;
+    }
+
+    // Stock value at cost
+    const costSource &#x3D;
+      product.supplier?.unit_cost ??
+      product.cost_price ??
+      product.purchase_price ??
+      product.cost ??
+      product.pricing?.cost;
+
+    if (costSource !&#x3D;&#x3D; undefined &amp;&amp; costSource !&#x3D;&#x3D; null) {
+      const cost &#x3D; Number(costSource);
+
+      if (Number.isFinite(cost)) {
+        this.totalCostValue +&#x3D; quantity * cost;
+        this.hasCostData &#x3D; true;
+      }
+    }
+
+    // Products by category
+    const category &#x3D; typeof product.category &#x3D;&#x3D;&#x3D; &#x27;object&#x27;
+      ? product.category?.name
+      : product.category;
+
+    const categoryName &#x3D; String(
+      category || &#x27;Uncategorised&#x27;
+    );
+
+    categoryCounts[categoryName] &#x3D;
+      (categoryCounts[categoryName] || 0) + 1;
+
+    // Stock by warehouse
+    const locations &#x3D; stock.locations;
+
+    if (Array.isArray(locations)) {
+      for (const location of locations) {
+        const warehouseCode &#x3D;
+          typeof location.warehouse &#x3D;&#x3D;&#x3D; &#x27;string&#x27;
+            ? location.warehouse
+            : location.warehouse?.name ?? &#x27;&#x27;;
+
+        const warehouse &#x3D; String(
+          location.warehouse_name ??
+          warehouseNames[warehouseCode] ??
+          (warehouseCode || &#x27;Unknown warehouse&#x27;)
+        );
+
+        const amount &#x3D; Number(
+          location.quantity ?? location.qty ?? 0
+        ) || 0;
+
+        warehouseCounts[warehouse] &#x3D;
+          (warehouseCounts[warehouse] || 0) + amount;
+      }
+    } else if (locations &amp;&amp; typeof locations &#x3D;&#x3D;&#x3D; &#x27;object&#x27;) {
+      for (const [code, value] of Object.entries(locations)) {
+        const amount &#x3D; Number(
+          typeof value &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; value !&#x3D;&#x3D; null
+            ? (value as any).quantity ??
+            (value as any).qty ?? 0
+            : value
+        ) || 0;
+
+        const warehouse &#x3D; warehouseNames[code] ?? code;
+
+        warehouseCounts[warehouse] &#x3D;
+          (warehouseCounts[warehouse] || 0) + amount;
+      }
+    }
+  }
+
+  // Dashboard graphs
+  this.categoryChart &#x3D; this.createChart(
+    categoryCounts,
+    6
+  );
+
+  this.warehouseChart &#x3D; this.createChart(
+    warehouseCounts,
+    8
+  );
+
+  // Recent Stock Movements
+  this.recentMovements &#x3D; products.flatMap(product &#x3D;&gt;
+    (product.stock_movements ?? []).map((movement: any) &#x3D;&gt; ({
+      product: product.name,
+      type: movement.type,
+      quantity: movement.quantity,
+      date: movement.date?.$date ?? movement.date,
+      by: movement.recorded_by?.name ?? &#x27;Unknown&#x27;
+    }))
+  )
+    .filter(movement &#x3D;&gt; movement.date)
+    .sort((a, b) &#x3D;&gt;
+      new Date(b.date).getTime() -
+      new Date(a.date).getTime()
+    )
+    .slice(0, 8);
+
+  // Sales by Supplier
+  this.salesRecords &#x3D; products.flatMap(product &#x3D;&gt;
+    (product.stock_movements ?? [])
+      .filter((movement: any) &#x3D;&gt;
+        movement.type &#x3D;&#x3D;&#x3D; &#x27;sold&#x27; &amp;&amp;
+        movement.reference?.type &#x3D;&#x3D;&#x3D; &#x27;sales_order&#x27;
+      )
+      .map((movement: any, index: number) &#x3D;&gt; ({
+        supplier: product.supplier?.name ??
+          (typeof product.supplier &#x3D;&#x3D;&#x3D; &#x27;string&#x27;
+            ? product.supplier
+            : &#x27;Unknown supplier&#x27;),
+
+        orderId: movement.reference?.number ??
+          &#x60;${product.product_id}-${index}&#x60;,
+
+        date: movement.date?.$date ??
+          movement.date ?? &#x27;&#x27;,
+
+        quantity: Number(movement.quantity),
+
+        unitPrice: Number(movement.unit_price)
+      }))
+      .filter((sale: any) &#x3D;&gt;
+        sale.date &amp;&amp;
+        Number.isFinite(sale.quantity) &amp;&amp;
+        Number.isFinite(sale.unitPrice)
+      )
+  );
+
+  this.updateSalesBySupplier();
+
+  // Expiring batches
+  this.batchRecords &#x3D; products.flatMap(product &#x3D;&gt;
+    (product.stock_movements ?? [])
+      .filter((movement: any) &#x3D;&gt;
+        movement.type &#x3D;&#x3D;&#x3D; &#x27;received&#x27; &amp;&amp;
+        movement.batch?.number &amp;&amp;
+        movement.batch?.expiry_date
+      )
+      .map((movement: any) &#x3D;&gt; ({
+        product: product.name,
+        batchNumber: movement.batch.number,
+        expiryDate:
+          movement.batch.expiry_date?.$date ??
+          movement.batch.expiry_date,
+        receivedQty: Number(movement.quantity ?? 0)
+      }))
+  );
+
+  this.updateExpiringBatches();
+}
+
+// Create horizontal bar graphs
+/**
+ * Creates sorted horizontal chart bars.
+ * @param counts Chart labels and values.
+ * @param limit Maximum number of displayed bars.
+ * @returns Calculated chart data.
+ */
+createChart(
+  counts: Record&lt;string, number&gt;,
+  limit: number
+): ChartBar[] {
+  const entries &#x3D; Object.entries(counts)
+    .sort((a, b) &#x3D;&gt; b[1] - a[1])
+    .slice(0, limit);
+
+  const maximum &#x3D; Math.max(
+    1,
+    ...entries.map(item &#x3D;&gt; item[1])
+  );
+
+  return entries.map(([name, value]) &#x3D;&gt; ({
+    name,
+    value,
+    width: (value / maximum) * 100
+  }));
+}
+
+// Calculate Sales by Supplier
+/** Filters sales by date and calculates supplier totals. */
+updateSalesBySupplier() {
+  this.salesPage &#x3D; 1;
+
+  const totals: Record&lt;string, {
+    supplier: string;
+    orders: Set&lt;string&gt;;
+    units: number;
+    revenue: number;
+  }&gt; &#x3D; {};
+
+  const filtered &#x3D; this.salesRecords.filter(sale &#x3D;&gt; {
+    const date &#x3D; String(sale.date).slice(0, 10);
+
+    return (
+      (!this.salesFromDate || date &gt;&#x3D; this.salesFromDate) &amp;&amp;
+      (!this.salesToDate || date &lt;&#x3D; this.salesToDate)
+    );
+  });
+
+  for (const sale of filtered) {
+    const name &#x3D; sale.supplier;
+
+    if (!totals[name]) {
+      totals[name] &#x3D; {
+        supplier: name,
+        orders: new Set&lt;string&gt;(),
+        units: 0,
+        revenue: 0
+      };
+    }
+
+    totals[name].orders.add(String(sale.orderId));
+    totals[name].units +&#x3D; sale.quantity;
+    totals[name].revenue +&#x3D;
+      sale.quantity * sale.unitPrice;
+  }
+
+  this.salesBySupplier &#x3D; Object.values(totals)
+    .map(item &#x3D;&gt; ({
+      supplier: item.supplier,
+      orders: item.orders.size,
+      units: item.units,
+      revenue: item.revenue
+    }))
+    .sort((a, b) &#x3D;&gt; b.revenue - a.revenue);
+
+  this.cdr.markForCheck();
+}
+
+// Filter expiring batches
+/** Filters batches within the selected upcoming expiry period. */
+updateExpiringBatches() {
+  const today &#x3D; new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const endDate &#x3D; new Date(today);
+  endDate.setDate(
+    endDate.getDate() + Number(this.expiryDays)
+  );
+
+  this.expiringBatches &#x3D; this.batchRecords
+    .filter(batch &#x3D;&gt; {
+      const expiry &#x3D; new Date(batch.expiryDate);
+
+      return (
+        !Number.isNaN(expiry.getTime()) &amp;&amp;
+        expiry &gt;&#x3D; today &amp;&amp;
+        expiry &lt;&#x3D; endDate
+      );
+    })
+    .sort((a, b) &#x3D;&gt;
+      new Date(a.expiryDate).getTime() -
+      new Date(b.expiryDate).getTime()
+    );
+
+  this.cdr.markForCheck();
+}
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'ChartBar.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

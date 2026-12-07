@@ -9,6 +9,7 @@ import { Auth } from '../services/auth';
   templateUrl: './users.html',
   styleUrl: './users.css'
 })
+
 export class Users implements OnInit {
 
   users: any[] = [];

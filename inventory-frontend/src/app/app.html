@@ -61,14 +61,16 @@
 
 @if (auth.isLoggedIn() && (currentPage === 'dashboard' || currentPage === 'login')) {
   <app-dashboard
-    (stockProductClick)="openLowStockProduct($event)">
+  (stockProductClick)="openLowStockProduct($event)"
+  (pageClick)="openDashboardPage($event)">
   </app-dashboard>
 }
 
 @if (auth.isLoggedIn() && currentPage === 'products') {
   <app-products
-    [stockProductId]="selectedStockProductId">
-  </app-products>
+  [stockProductId]="selectedStockProductId"
+  [dashboardFilter]="dashboardProductFilter">
+</app-products>
 }
 
 @if (auth.isLoggedIn() && currentPage === 'categories') {

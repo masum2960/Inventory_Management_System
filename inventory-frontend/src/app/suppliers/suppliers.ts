@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../services/auth';
 
+/** Manages inventory suppliers and their contact information. */
 @Component({
   selector: 'app-suppliers',
   imports: [FormsModule],
@@ -11,17 +12,27 @@ import { Auth } from '../services/auth';
   styleUrl: './suppliers.css'
 })
 export class Suppliers implements OnInit {
+  /** Supplier records returned by the API. */
   suppliers: any[] = [];
+  /** Suppliers matching the current filter. */
   filteredSuppliers: any[] = [];
+  /** Current supplier search term. */
   searchTerm = '';
+  /** Displays supplier loading errors. */
   errorMessage = '';
+  /** Feedback from supplier operations. */
   message = '';
 
+  /** Controls visibility of the supplier form. */
   showForm = false;
+  /** Identifier of the supplier being edited. */
   editingId = '';
+  /** Indicates whether a save operation is running. */
   saving = false;
+  /** Identifier of the supplier being deleted. */
   deletingId = '';
 
+  /** Supplier contact and status details. */
   formData = {
     supplier_id: '',
     name: '',
@@ -31,20 +42,25 @@ export class Suppliers implements OnInit {
   };
 
   
+/** Current supplier page number. */
 pageNumber = 1;
+/** Number of suppliers displayed per page. */
 pageSize = 10;
 
+/** Returns suppliers for the current page. */
 get pagedSuppliers() {
   const start = (this.pageNumber - 1) * this.pageSize;
   return this.filteredSuppliers.slice(start, start + this.pageSize);
 }
 
+/** Moves to the next supplier page. */
 nextPage() {
   if (this.pageNumber * this.pageSize < this.filteredSuppliers.length) {
     this.pageNumber++;
   }
 }
 
+/** Moves to the previous supplier page. */
 previousPage() {
   if (this.pageNumber > 1) {
     this.pageNumber--;
@@ -52,16 +68,24 @@ previousPage() {
 }
 
 
+  /**
+   * Initialises supplier management dependencies.
+   * @param http Angular HTTP client.
+   * @param auth Authentication service.
+   * @param cdr Angular change detector.
+   */
   constructor(
     private http: HttpClient,
     public auth: Auth,
     private cdr: ChangeDetectorRef
   ) {}
 
+  /** Loads suppliers when the component starts. */
   ngOnInit() {
     this.loadSuppliers();
   }
 
+  /** Retrieves supplier records from the API. */
   loadSuppliers() {
     this.http.get<any[]>('/api/v1.0/suppliers', {
      headers: this.auth.getAuthHeaders()
@@ -81,6 +105,7 @@ previousPage() {
     });
   }
 
+  /** Applies the current supplier search and resets pagination. */
   searchSuppliers() {
     const term = this.searchTerm.toLowerCase().trim();
     this.filteredSuppliers = this.suppliers.filter(supplier =>
@@ -89,6 +114,7 @@ previousPage() {
     this.pageNumber = 1;
   }
 
+  /** Opens an empty supplier creation form. */
   addSupplier() {
     this.editingId = '';
     this.showForm = true;
@@ -102,6 +128,10 @@ previousPage() {
     };
   }
 
+  /**
+   * Loads supplier details into the edit form.
+   * @param supplier Selected supplier record.
+   */
   editSupplier(supplier: any) {
     this.editingId = supplier.supplier_id;
     this.showForm = true;
@@ -116,6 +146,7 @@ previousPage() {
     };
   }
 
+  /** Validates and saves supplier information. */
   saveSupplier() {
     if (!this.formData.supplier_id.trim() ||
         !this.formData.name.trim()) {
@@ -166,6 +197,10 @@ previousPage() {
     });
   }
 
+  /**
+   * Confirms and deletes a supplier.
+   * @param supplier Selected supplier record.
+   */
   deleteSupplier(supplier: any) {
     if (!confirm('Delete ' + supplier.name + '?')) return;
 

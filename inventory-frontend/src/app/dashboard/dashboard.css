@@ -860,3 +860,26 @@
   background: #fee2e2;
   color: #b91c1c;
 }
+
+.stat-products,
+.stat-units,
+.stat-retail,
+.stat-cost,
+.stat-low,
+.stat-out,
+.stat-hold {
+  cursor: pointer;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.stat-products:hover,
+.stat-units:hover,
+.stat-retail:hover,
+.stat-cost:hover,
+.stat-low:hover,
+.stat-out:hover,
+.stat-hold:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}

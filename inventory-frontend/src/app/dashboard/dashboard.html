@@ -43,7 +43,8 @@
       <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mb-4 dashboard-stats">
 
         <div class="col">
-          <div class="dashboard-stat stat-products">
+          <div class="dashboard-stat stat-products"
+               (click)="pageClick.emit('products')">
             <div class="dashboard-stat-top">
               <span class="dashboard-stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="23" height="23"
@@ -61,7 +62,8 @@
         </div>
 
         <div class="col">
-          <div class="dashboard-stat stat-units">
+          <div class="dashboard-stat stat-units"
+               (click)="pageClick.emit('products')">
             <div class="dashboard-stat-top">
               <span class="dashboard-stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="23" height="23"
@@ -78,7 +80,8 @@
         </div>
 
         <div class="col">
-          <div class="dashboard-stat stat-retail">
+          <div class="dashboard-stat stat-retail"
+               (click)="pageClick.emit('products')">
             <div class="dashboard-stat-top">
               <span class="dashboard-stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="23" height="23"
@@ -96,7 +99,8 @@
         </div>
 
         <div class="col">
-          <div class="dashboard-stat stat-cost">
+          <div class="dashboard-stat stat-cost"
+               (click)="pageClick.emit('products')">
             <div class="dashboard-stat-top">
               <span class="dashboard-stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="23" height="23"
@@ -120,7 +124,8 @@
         </div>
 
         <div class="col">
-          <div class="dashboard-stat stat-low">
+          <div class="dashboard-stat stat-low"
+               (click)="pageClick.emit('low-stock')">
             <div class="dashboard-stat-top">
               <span class="dashboard-stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="23" height="23"
@@ -138,7 +143,8 @@
         </div>
 
         <div class="col">
-          <div class="dashboard-stat stat-out">
+          <div class="dashboard-stat stat-out"
+               (click)="pageClick.emit('out-of-stock')">
             <div class="dashboard-stat-top">
               <span class="dashboard-stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="23" height="23"
@@ -156,7 +162,8 @@
         </div>
 
         <div class="col">
-          <div class="dashboard-stat stat-hold">
+          <div class="dashboard-stat stat-hold"
+               (click)="pageClick.emit('suppliers')">
             <div class="dashboard-stat-top">
               <span class="dashboard-stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="23" height="23"

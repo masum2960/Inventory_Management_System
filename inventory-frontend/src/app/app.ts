@@ -9,6 +9,7 @@ import { Suppliers } from './suppliers/suppliers';
 import { Users } from './users/users';
 import { Register } from './register/register';
 
+/** Root component that manages page navigation and the current login session. */
 @Component({
   selector: 'app-root',
   imports: [
@@ -24,12 +25,24 @@ import { Register } from './register/register';
   styleUrl: './app.css'
 })
 export class App {
+  /** Name of the page currently displayed. */
   currentPage = 'login';
 
+  /** Product identifier passed to the stock update view. */
   selectedStockProductId: string | null = null;
+  /** Initial product filter selected from the dashboard. */
+  dashboardProductFilter = 'all';
 
+  /**
+   * Initialises the component or service with its injected dependencies.
+   * @param auth Authentication service.
+   */
   constructor(public auth: Auth) {}
 
+  /**
+   * Navigates to a page after checking login requirements and clears product selection.
+   * @param page Requested destination page or filter.
+   */
   showPage(page: string) {
     if (!this.auth.isLoggedIn() &&
         page !== 'login' &&
@@ -39,22 +52,49 @@ export class App {
     }
 
     this.selectedStockProductId = null;
+    this.dashboardProductFilter = 'all';
     this.currentPage = page;
   }
 
+  /**
+   * Opens the suppliers or products page and applies the low-stock filter when requested.
+   * @param page Requested destination page or filter.
+   */
+  openDashboardPage(page: string) {
+    if (!this.auth.isLoggedIn()) {
+      this.currentPage = 'login';
+      return;
+    }
+
+    this.selectedStockProductId = null;
+
+    this.dashboardProductFilter =
+      page === 'low-stock' ? 'low-stock' : 'all';
+
+    this.currentPage =
+      page === 'suppliers' ? 'suppliers' : 'products';
+  }
+
+  /**
+   * Opens the products page with the selected product ready for stock updating.
+   * @param productId Identifier of the selected product.
+   */
   openLowStockProduct(productId: string) {
     if (!this.auth.isLoggedIn()) {
       this.currentPage = 'login';
       return;
     }
 
+    this.dashboardProductFilter = 'all';
     this.selectedStockProductId = productId;
     this.currentPage = 'products';
   }
 
+  /** Clears the authentication session and returns to the login page. */
   logout() {
     this.auth.logout();
     this.selectedStockProductId = null;
+    this.dashboardProductFilter = 'all';
     this.currentPage = 'login';
   }
 }

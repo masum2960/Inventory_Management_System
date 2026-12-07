@@ -2,6 +2,7 @@ import { Component,ChangeDetectorRef,Output,EventEmitter} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 
+/** Handles registration and validation of new user accounts. */
 @Component({
   selector: 'app-register',
   imports: [FormsModule],
@@ -10,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class Register {
 
+  /** New user registration details. */
   user = {
     user_id: '',
     name: '',
@@ -17,23 +19,36 @@ export class Register {
     password: ''
   };
 
+  /** Password confirmation entered by the user. */
   confirmPassword = '';
+  /** Indicates whether registration is running. */
   saving = false;
+  /** Displays successful registration feedback. */
   successMessage = '';
+  /** Displays registration errors. */
   errorMessage = '';
+  /** Indicates whether registration was successful. */
   registered = false;
 
+  /** Emits a request to return to login. */
   @Output() loginClick = new EventEmitter<void>();
   
+  /** Notifies the parent component to display login. */
   openLogin() {
     this.loginClick.emit();
 }
 
+  /**
+   * Initialises registration dependencies.
+   * @param http Angular HTTP client.
+   * @param cdr Angular change detector.
+   */
   constructor(
     private http: HttpClient,
     private cdr: ChangeDetectorRef
   ) {}
 
+  /** Validates registration details and submits a new account. */
   register() {
     this.errorMessage = '';
     this.successMessage = '';

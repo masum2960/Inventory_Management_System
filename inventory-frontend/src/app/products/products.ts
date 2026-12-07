@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../services/auth';
 
+/** Manages products, searching, pagination and inventory stock operations. */
 @Component({
   selector: 'app-products',
   imports: [CommonModule, FormsModule],
@@ -13,19 +14,30 @@ import { Auth } from '../services/auth';
 })
 export class Products implements OnInit {
 
+  /** Product identifier received from the dashboard. */
   @Input() stockProductId: string | null = null;
+  /** Initial stock filter received from the dashboard. */
+  @Input() dashboardFilter = 'all';
 
+  /** Product records loaded for the current page. */
   products: any[] = [];
+  /** Products currently displayed in the table. */
   filteredProducts: any[] = [];
 
+  /** Error message displayed when an operation fails. */
   errorMessage = '';
+  /** Current product search term. */
   searchTerm = '';
 
+  /** Controls visibility of the add product form. */
   showAddForm = false;
+  /** Indicates whether a save operation is running. */
   saving = false;
+  /** Feedback from the add product operation. */
   saveMessage = '';
 
   // Add Product
+  /** Form details for creating a new product. */
   newProduct = {
     product_id: '',
     sku: '',
@@ -38,11 +50,16 @@ export class Products implements OnInit {
   };
 
   // Edit and Delete Product
+  /** Identifier of the product being edited. */
   editingProductId = '';
+  /** Feedback from product editing and deletion. */
   editMessage = '';
+  /** Indicates whether a product update is running. */
   savingEdit = false;
+  /** Identifier of the product being deleted. */
   deletingId = '';
 
+  /** Editable product information. */
   editProduct = {
     sku: '',
     name: '',
@@ -51,16 +68,24 @@ export class Products implements OnInit {
     price: 0
   };
 
+  /** Current product page number. */
   pageNumber = 1;
+  /** Number of products requested per page. */
   pageSize = 10;
+  /** Indicates whether another product page may exist. */
   hasNextPage = false;
+  /** Indicates whether filtered results are displayed. */
   isSearching = false;
 
   // Stock Update
+  /** Product selected for stock adjustment. */
   selectedStockProduct: any = null;
+  /** Indicates whether a stock update is running. */
   stockSaving = false;
+  /** Feedback from stock operations. */
   stockMessage = '';
 
+  /** Stock movement details entered in the form. */
   stockChange = {
     type: 'received',
     quantity: 1,
@@ -69,10 +94,19 @@ export class Products implements OnInit {
   };
 
   // Stock History
+  /** Product selected for stock history. */
   selectedHistoryProduct = '';
+  /** Stock movement records returned by the API. */
   stockMovements: any[] = [];
+  /** Feedback from the stock history request. */
   historyMessage = '';
 
+  /**
+   * Initialises product management dependencies.
+   * @param http Angular HTTP client.
+   * @param auth Authentication service.
+   * @param cdr Angular change detector.
+   */
   constructor(
     private http: HttpClient,
     public auth: Auth,
@@ -81,6 +115,11 @@ export class Products implements OnInit {
 
   // Use locally saved photos, otherwise the category illustration.
 
+  /**
+   * Returns the corresponding product SVG illustration.
+   * @param product Selected product record.
+   * @returns Local image path.
+   */
   getProductImage(product: any): string {
     const id = String(product?.product_id ?? '').trim();
     const number = Number(id.slice(1));
@@ -92,6 +131,11 @@ export class Products implements OnInit {
     return '/products/fallback-default.svg';
   }
 
+  /**
+   * Determines the current stock status.
+   * @param product Selected product record.
+   * @returns Stock status code.
+   */
   getProductStockStatus(product: any): 'ok' | 'low' | 'out' {
     const quantity = Number(product?.stock?.quantity ?? 0);
     const minimum = Number(
@@ -107,15 +151,27 @@ export class Products implements OnInit {
     return 'ok';
   }
 
+
+
+  /** Loads products using the initial dashboard selection or filter. */
   ngOnInit() {
     if (this.stockProductId) {
       this.loadSelectedProduct(this.stockProductId);
+    } else if (this.dashboardFilter === 'low-stock') {
+      this.showLowStock();
+    } else if (this.dashboardFilter === 'out-of-stock') {
+      this.showOutOfStock();
     } else {
       this.loadProducts(1);
     }
   }
 
+
   // Open product selected from Dashboard
+  /**
+   * Loads a selected product and opens its stock form.
+   * @param productId Selected product identifier.
+   */
   loadSelectedProduct(productId: string) {
     if (!this.auth.isLoggedIn()) {
       this.errorMessage = 'Please log in to view products.';
@@ -150,6 +206,10 @@ export class Products implements OnInit {
   }
 
   // Load Products
+  /**
+   * Retrieves a page of products from the API.
+   * @param page Requested page number.
+   */
   loadProducts(page: number) {
     if (!this.auth.isLoggedIn()) {
       this.errorMessage = 'Please log in to view products.';
@@ -181,10 +241,12 @@ export class Products implements OnInit {
     });
   }
 
+  /** Loads the next product page. */
   nextPage() {
     this.loadProducts(this.pageNumber + 1);
   }
 
+  /** Loads the previous product page. */
   previousPage() {
     if (this.pageNumber > 1) {
       this.loadProducts(this.pageNumber - 1);
@@ -192,6 +254,7 @@ export class Products implements OnInit {
   }
 
   // Search loaded products
+  /** Filters locally loaded products by name. */
   searchProducts() {
     const term = this.searchTerm.toLowerCase().trim();
 
@@ -201,12 +264,14 @@ export class Products implements OnInit {
   }
 
   // Add Product Form
+  /** Opens or closes the add product form. */
   toggleAddForm() {
     this.showAddForm = !this.showAddForm;
     this.saveMessage = '';
   }
 
   // Save Product
+  /** Validates and submits a new product to the API. */
   saveProduct() {
     this.saveMessage = '';
 
@@ -302,6 +367,10 @@ export class Products implements OnInit {
   }
 
   // Edit Product
+  /**
+   * Loads the selected product into the edit form.
+   * @param product Selected product record.
+   */
   startEdit(product: any) {
     this.showAddForm = false;
     this.editMessage = '';
@@ -317,6 +386,7 @@ export class Products implements OnInit {
   }
 
   // Save Edited Product
+  /** Validates and saves edited product details. */
   saveEdit() {
     if (!this.auth.isLoggedIn()) {
       this.editMessage = 'Please log in first.';
@@ -380,6 +450,10 @@ export class Products implements OnInit {
   }
 
   // Delete Product
+  /**
+   * Confirms and deletes the selected product.
+   * @param product Selected product record.
+   */
   deleteProduct(product: any) {
     if (!confirm('Delete ' + product.name + '?')) {
       return;
@@ -415,6 +489,7 @@ export class Products implements OnInit {
   }
 
   // Search all database products
+  /** Searches the database using the product search endpoint. */
   searchDatabase() {
     const term = this.searchTerm.trim();
 
@@ -464,6 +539,7 @@ export class Products implements OnInit {
   }
 
   // Show All Products
+  /** Clears the search and restores the standard product list. */
   clearSearch() {
     this.searchTerm = '';
     this.isSearching = false;
@@ -479,6 +555,7 @@ export class Products implements OnInit {
   }
 
   // Show Low Stock Products
+  /** Retrieves products from the low-stock endpoint. */
   showLowStock() {
     this.searchTerm = '';
     this.errorMessage = '';
@@ -509,7 +586,55 @@ export class Products implements OnInit {
     });
   }
 
+  // Show Out of Stock Products
+  /**
+   * Retrieves product pages and filters products with zero stock.
+   * @param page Requested page number.
+   * @param allProducts Previously retrieved products.
+   */
+  showOutOfStock(page = 1, allProducts: any[] = []) {
+    this.isSearching = true;
+    this.searchTerm = '';
+    this.errorMessage = '';
+
+    this.http.get<any>(
+      `/api/v1.0/products?pn=${page}&ps=100`,
+      { headers: this.auth.getAuthHeaders() }
+    ).subscribe({
+      next: (data) => {
+        if (!this.isSearching || this.searchTerm.trim()) return;
+
+        const products = Array.isArray(data)
+          ? data
+          : data.products ?? [];
+
+        const combined = [...allProducts, ...products];
+
+        if (products.length === 100) {
+          this.showOutOfStock(page + 1, combined);
+        } else {
+          this.filteredProducts = combined.filter(
+            product => Number(product.stock?.quantity ?? 0) === 0
+          );
+
+          this.cdr.markForCheck();
+        }
+      },
+      error: (error) => {
+        if (!this.isSearching || this.searchTerm.trim()) return;
+
+        console.error(error);
+        this.errorMessage = 'Unable to load out of stock products.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
   // Open Stock Update Form
+  /**
+   * Prepares the stock adjustment form.
+   * @param product Selected product record.
+   */
   openStockForm(product: any) {
     this.selectedStockProduct = product;
     this.stockMessage = '';
@@ -524,6 +649,7 @@ export class Products implements OnInit {
   }
 
   // Save Stock Update
+  /** Validates and submits a stock movement to the API. */
   saveStock() {
     const quantity = Number(this.stockChange.quantity);
 
@@ -590,6 +716,10 @@ export class Products implements OnInit {
   }
 
   // View Stock History
+  /**
+   * Retrieves stock movement history for a product.
+   * @param product Selected product record.
+   */
   viewStockHistory(product: any) {
     this.selectedHistoryProduct = product.product_id;
     this.stockMovements = [];
