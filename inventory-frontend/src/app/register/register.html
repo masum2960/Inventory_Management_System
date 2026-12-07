@@ -1,73 +1,136 @@
 
-<div class="container mt-5" style="max-width: 500px;">
+<div class="register-page">
 
-  <div class="card shadow-sm">
+  <div class="register-card">
 
-    <div class="card-header bg-primary text-white">
-      <h4 class="mb-0">Create Account</h4>
+    <!-- Branding -->
+    <div class="register-brand">
+      <div class="register-logo">
+        <svg viewBox="0 0 24 24"
+             width="27"
+             height="27"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z"/>
+          <path d="m3 7 9 5 9-5M12 12v10"/>
+        </svg>
+      </div>
+
+      <span>Inventory<span class="brand-orange">Hub</span></span>
     </div>
 
-    <div class="card-body">
+    <!-- Heading -->
+    <div class="register-heading">
+      <h2>Create Account</h2>
+      <p>Join InventoryHub to manage your inventory.</p>
+    </div>
 
-      @if (successMessage) {
-        <div class="alert alert-success">
-          {{ successMessage }}
-        </div>
-      }
+    <!-- Messages -->
+    @if (successMessage) {
+      <div class="alert alert-success">
+        {{ successMessage }}
+      </div>
+    }
 
-      @if (errorMessage) {
-        <div class="alert alert-danger">
-          {{ errorMessage }}
-        </div>
-      }
+    @if (errorMessage) {
+      <div class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+    }
 
-      @if (!registered) {
+    @if (!registered) {
 
-        <label class="form-label">User ID</label>
-        <input class="form-control mb-3"
-               placeholder="Enter User ID"
-               [(ngModel)]="user.user_id">
+      <div class="register-field">
+        <label for="register-userid">User ID</label>
+        <input
+          id="register-userid"
+          type="text"
+          class="form-control"
+          placeholder="Enter User ID"
+          [(ngModel)]="user.user_id">
+      </div>
 
-        <label class="form-label">Full Name</label>
-        <input class="form-control mb-3"
-               placeholder="Enter your name"
-               [(ngModel)]="user.name">
+      <div class="register-field">
+        <label for="register-name">Full Name</label>
+        <input
+          id="register-name"
+          type="text"
+          class="form-control"
+          placeholder="Enter your name"
+          [(ngModel)]="user.name">
+      </div>
 
-        <label class="form-label">Email</label>
-        <input type="email"
-               class="form-control mb-3"
-               placeholder="Enter email"
-               [(ngModel)]="user.email">
+      <div class="register-field">
+        <label for="register-email">Email</label>
+        <input
+          id="register-email"
+          type="email"
+          class="form-control"
+          placeholder="Enter your email"
+          [(ngModel)]="user.email">
+      </div>
 
-        <label class="form-label">Password</label>
-        <input type="password"
-               class="form-control mb-3"
-               placeholder="Minimum 8 characters"
-               [(ngModel)]="user.password">
+      <div class="register-field">
+        <label for="register-password">Password</label>
+        <input
+          id="register-password"
+          type="password"
+          class="form-control"
+          placeholder="Minimum 8 characters"
+          [(ngModel)]="user.password">
+      </div>
 
-        <label class="form-label">Confirm Password</label>
-        <input type="password"
-               class="form-control mb-3"
-               placeholder="Confirm password"
-               [(ngModel)]="confirmPassword">
+      <div class="register-field">
+        <label for="register-confirm">Confirm Password</label>
+        <input
+          id="register-confirm"
+          type="password"
+          class="form-control"
+          placeholder="Confirm your password"
+          [(ngModel)]="confirmPassword">
+      </div>
 
-        <button class="btn btn-success w-100"
-                [disabled]="saving"
-                (click)="register()">
-          {{ saving ? 'Registering...' : 'Register' }}
+      <!-- Register -->
+      <button
+        type="button"
+        class="register-submit"
+        [disabled]="saving"
+        (click)="register()">
+        {{ saving ? 'Registering...' : 'Create Account' }}
+      </button>
+
+      <div class="register-login">
+        Already have an account?
+        <button type="button" (click)="openLogin()">
+          Sign In
         </button>
+      </div>
 
-     } @else {
-       <p>Your account has been created successfully.</p>
+    } @else {
 
-       <button type="button"
-          class="btn btn-primary w-100"
+      <div class="register-success">
+        <div class="success-icon">✓</div>
+        <h4>Registration Successful!</h4>
+        <p>Your account has been created successfully.</p>
+
+        <button
+          type="button"
+          class="register-submit"
           (click)="openLogin()">
-         Login
-         </button>
-}
+          Go to Login
+        </button>
+      </div>
 
+    }
+
+    <div class="register-footer">
+      Secure Inventory Management Portal
     </div>
+
   </div>
 
 </div>

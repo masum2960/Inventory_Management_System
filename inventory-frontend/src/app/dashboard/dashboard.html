@@ -2,7 +2,30 @@
 <div class="container-fluid dashboard-page py-4">
   <div class="dashboard-content">
 
-    <h2 class="dashboard-title mb-4">Dashboard</h2>
+    <header class="dashboard-hero mb-4">
+      <div class="dashboard-hero-copy">
+        <span class="dashboard-eyebrow">
+          <span class="dashboard-dot" aria-hidden="true"></span>
+          INVENTORY WORKSPACE
+        </span>
+        <h2 class="dashboard-title">Inventory Overview</h2>
+        <p>Track products, stock levels and supplier activity in one place.</p>
+      </div>
+
+      <button type="button"
+              class="dashboard-refresh"
+              (click)="loadDashboard()"
+              [disabled]="loading">
+        <svg viewBox="0 0 24 24" width="17" height="17"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M20 7v5h-5M4 17v-5h5"/>
+          <path d="M5.5 9A7.5 7.5 0 0 1 18 6l2 6M4 12l2 6a7.5 7.5 0 0 0 12.5-3"/>
+        </svg>
+        Refresh data
+      </button>
+    </header>
 
     @if (errorMessage) {
       <div class="alert alert-danger">
@@ -17,72 +40,259 @@
     } @else if (!errorMessage) {
 
       <!-- Summary cards -->
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-3 mb-4">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mb-4 dashboard-stats">
 
         <div class="col">
-          <div class="dashboard-stat">
+          <div class="dashboard-stat stat-products">
+            <div class="dashboard-stat-top">
+              <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <path d="M4 10h16M10 4v16"/>
+                </svg>
+              </span>
+              <span class="dashboard-stat-tag">CATALOGUE</span>
+            </div>
             <h3>{{ totalProducts | number }}</h3>
             <p>Products</p>
           </div>
         </div>
 
         <div class="col">
-          <div class="dashboard-stat">
+          <div class="dashboard-stat stat-units">
+            <div class="dashboard-stat-top">
+              <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 7 9-4 9 4-9 4-9-4ZM3 7v10l9 4 9-4V7M12 11v10"/>
+                </svg>
+              </span>
+              <span class="dashboard-stat-tag">INVENTORY</span>
+            </div>
             <h3>{{ totalUnits | number }}</h3>
             <p>Units in stock</p>
           </div>
         </div>
 
         <div class="col">
-          <div class="dashboard-stat">
+          <div class="dashboard-stat stat-retail">
+            <div class="dashboard-stat-top">
+              <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 17V7m5 10v-5m5 5V4m5 13v-8"/>
+                  <path d="M2 20h20"/>
+                </svg>
+              </span>
+              <span class="dashboard-stat-tag">RETAIL VALUE</span>
+            </div>
             <h3>{{ totalStockValue | currency:'GBP' }}</h3>
             <p>Stock value at retail price</p>
           </div>
         </div>
 
         <div class="col">
-          <div class="dashboard-stat">
+          <div class="dashboard-stat stat-cost">
+            <div class="dashboard-stat-top">
+              <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="13" rx="2"/>
+                  <path d="M3 10h18M7 15h2"/>
+                </svg>
+              </span>
+              <span class="dashboard-stat-tag">COST VALUE</span>
+            </div>
+
             @if (hasCostData) {
               <h3>{{ totalCostValue | currency:'GBP' }}</h3>
             } @else {
               <h3>—</h3>
             }
+
             <p>Stock value at cost</p>
           </div>
         </div>
 
         <div class="col">
-          <div class="dashboard-stat">
-            <h3 class="text-warning">{{ lowStockCount }}</h3>
+          <div class="dashboard-stat stat-low">
+            <div class="dashboard-stat-top">
+              <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.5 3.5 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3l-8-14.5a1.7 1.7 0 0 0-3 0Z"/>
+                  <path d="M12 9v5M12 18h.01"/>
+                </svg>
+              </span>
+              <span class="dashboard-stat-tag">NEEDS ATTENTION</span>
+            </div>
+            <h3>{{ lowStockCount }}</h3>
             <p>Low stock products</p>
           </div>
         </div>
 
         <div class="col">
-          <div class="dashboard-stat">
-            <h3 class="text-danger">{{ outOfStockCount }}</h3>
+          <div class="dashboard-stat stat-out">
+            <div class="dashboard-stat-top">
+              <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M9 9l6 6M15 9l-6 6"/>
+                </svg>
+              </span>
+              <span class="dashboard-stat-tag">STOCK ALERT</span>
+            </div>
+            <h3>{{ outOfStockCount }}</h3>
             <p>Out of stock</p>
           </div>
         </div>
 
         <div class="col">
-          <div class="dashboard-stat">
-            <h3 class="text-warning">{{ suppliersOnHold }}</h3>
+          <div class="dashboard-stat stat-hold">
+            <div class="dashboard-stat-top">
+              <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7h11v11H3zM14 10h4l3 4v4h-7"/>
+                  <circle cx="7" cy="19" r="2"/>
+                  <circle cx="18" cy="19" r="2"/>
+                </svg>
+              </span>
+              <span class="dashboard-stat-tag">SUPPLIERS</span>
+            </div>
+            <h3>{{ suppliersOnHold }}</h3>
             <p>Suppliers on hold</p>
           </div>
         </div>
 
       </div>
 
+
+<!-- Product Gallery -->
+<section class="dashboard-panel gallery-panel mb-4">
+
+  <div class="dashboard-section-heading gallery-heading">
+    <div>
+      <span class="dashboard-section-kicker">
+        PRODUCT GALLERY
+      </span>
+
+      <h5>Explore your inventory</h5>
+
+      <p class="gallery-subtitle">
+        Select a product to update its stock.
+      </p>
+    </div>
+
+    <span class="dashboard-count-pill">
+      {{ galleryProducts.length }} categories
+    </span>
+  </div>
+
+  <div class="gallery-grid">
+
+    @for (product of galleryProducts; track product.product_id) {
+
+      <article class="gallery-card">
+
+        
+       <div class="gallery-photo"
+            [style.background-image]="'url(' + getProductImage(product) + ')'">
+
+          <span class="gallery-sku">
+            {{ product.product_id }}
+          </span>
+
+          <span class="gallery-stock-badge"
+                [ngClass]="'gallery-stock-' + getProductStockStatus(product)">
+
+            @if (getProductStockStatus(product) === 'out') {
+              Out of stock
+            } @else if (getProductStockStatus(product) === 'low') {
+              Low stock
+            } @else {
+              In stock
+          }
+
+  </span>
+
+</div>
+
+
+        <div class="gallery-info">
+
+          <span class="gallery-category">
+            {{ product.category?.name ?? product.category ?? 'Uncategorised' }}
+          </span>
+
+          <h6>{{ product.name }}</h6>
+
+          <div class="gallery-details">
+
+            <strong>
+              {{ (product.price ?? product.pricing?.retail ?? 0) | currency:'GBP' }}
+            </strong>
+
+            <span>
+              {{ product.stock?.quantity ?? 0 }} in stock
+            </span>
+
+          </div>
+
+          <button
+            type="button"
+            class="gallery-action"
+            (click)="stockProductClick.emit(product.product_id)">
+
+            Open stock update →
+
+          </button>
+
+        </div>
+
+      </article>
+
+    } @empty {
+      <p class="text-muted">
+        No products available.
+      </p>
+    }
+
+  </div>
+
+</section>
+
+
       <!-- Graphs -->
       <div class="row g-3 mb-4">
 
+        <!-- Products by category -->
         <div class="col-lg-6">
           <div class="dashboard-panel h-100">
-            <h5>Products by category</h5>
+
+            <div class="dashboard-section-heading">
+              <div>
+                <span class="dashboard-section-kicker">
+                  CATALOGUE INSIGHTS
+                </span>
+                <h5>Products by category</h5>
+              </div>
+              <span class="dashboard-section-symbol section-symbol-orange"
+                    aria-hidden="true">▤</span>
+            </div>
 
             @for (item of categoryChart; track item.name) {
               <div class="chart-row">
+
                 <span class="chart-label">
                   {{ item.name }}
                 </span>
@@ -96,6 +306,7 @@
                 <span class="chart-value">
                   {{ item.value }}
                 </span>
+
               </div>
             } @empty {
               <p class="text-muted mt-3">
@@ -106,12 +317,24 @@
           </div>
         </div>
 
+        <!-- Stock by warehouse -->
         <div class="col-lg-6">
           <div class="dashboard-panel h-100">
-            <h5>Stock by warehouse</h5>
+
+            <div class="dashboard-section-heading">
+              <div>
+                <span class="dashboard-section-kicker">
+                  WAREHOUSE INSIGHTS
+                </span>
+                <h5>Stock by warehouse</h5>
+              </div>
+              <span class="dashboard-section-symbol section-symbol-teal"
+                    aria-hidden="true">▥</span>
+            </div>
 
             @for (item of warehouseChart; track item.name) {
               <div class="chart-row">
+
                 <span class="chart-label">
                   {{ item.name }}
                 </span>
@@ -125,6 +348,7 @@
                 <span class="chart-value">
                   {{ item.value | number }}
                 </span>
+
               </div>
             } @empty {
               <p class="text-muted mt-3">
@@ -137,12 +361,15 @@
 
       </div>
 
-      <!-- Low stock products -->
-      <div class="dashboard-panel mb-4">
+      <!-- Low Stock Products -->
+      <div class="dashboard-panel dashboard-table-panel mb-4">
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h5 class="mb-0">Low stock products</h5>
-          <span class="text-muted small">
+        <div class="dashboard-section-heading dashboard-section-heading-bordered">
+          <div>
+            <span class="dashboard-section-kicker">STOCK ALERTS</span>
+            <h5>Products needing attention</h5>
+          </div>
+          <span class="dashboard-count-pill">
             {{ lowStockCount }} products
           </span>
         </div>
@@ -161,16 +388,29 @@
             </thead>
 
             <tbody>
-              @for (product of lowStockProducts.slice(0, 8); track $index) {
+              @for (product of pagedLowStockProducts; track product.product_id) {
                 <tr>
-                  <td>
-                    <button type="button"
-                            class="btn btn-link p-0 text-start text-decoration-none"
-                            (click)="stockProductClick.emit(product.product_id)">
-                      {{ product.name }}
-                    </button>
-                  </td>
 
+                  <td>
+                    <div class="dashboard-product">
+
+                      
+                     <span class="dashboard-product-thumb">
+                       <img
+                         [src]="getProductImage(product)"
+                         [alt]="product.name"
+                         (error)="onProductImageError($event, product)"
+                         loading="lazy">
+                      </span>
+
+                      <button type="button"
+                              class="btn btn-link p-0 text-start text-decoration-none"
+                              (click)="stockProductClick.emit(product.product_id)">
+                        {{ product.name }}
+                      </button>
+
+                    </div>
+                  </td>
 
                   <td>{{ product.sku ?? '—' }}</td>
 
@@ -199,12 +439,13 @@
                       </span>
                     }
                   </td>
+
                 </tr>
               } @empty {
                 <tr>
                   <td colspan="5"
                       class="text-center text-muted py-3">
-                    No low-stock product details available.
+                    No low-stock products found.
                   </td>
                 </tr>
               }
@@ -212,12 +453,41 @@
 
           </table>
         </div>
+
+        <!-- Low Stock Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+
+          <button class="btn btn-secondary btn-sm"
+                  [disabled]="lowStockPage === 1"
+                  (click)="previousLowStockPage()">
+            Previous
+          </button>
+
+          <span class="small">
+            Page {{ lowStockPage }} of {{ lowStockTotalPages }}
+          </span>
+
+          <button class="btn btn-primary btn-sm"
+                  [disabled]="lowStockPage === lowStockTotalPages"
+                  (click)="nextLowStockPage()">
+            Next
+          </button>
+
+        </div>
+
       </div>
 
       <!-- Sales by Supplier -->
-      <div class="dashboard-panel mb-4">
+      <div class="dashboard-panel dashboard-table-panel mb-4">
 
-        <h5>Sales by Supplier</h5>
+        <div class="dashboard-section-heading dashboard-section-heading-bordered">
+          <div>
+            <span class="dashboard-section-kicker">SALES PERFORMANCE</span>
+            <h5>Sales by Supplier</h5>
+          </div>
+          <span class="dashboard-section-symbol section-symbol-orange"
+                aria-hidden="true">£</span>
+        </div>
 
         <div class="d-flex gap-3 flex-wrap align-items-end mb-3">
 
@@ -259,15 +529,15 @@
             <tbody>
               @for (sale of pagedSalesBySupplier; track sale.supplier) {
                 <tr>
+
                   <td>{{ sale.supplier }}</td>
-
                   <td>{{ sale.orders }}</td>
-
                   <td>{{ sale.units | number }}</td>
 
                   <td class="text-end">
                     {{ sale.revenue | currency:'GBP' }}
                   </td>
+
                 </tr>
               } @empty {
                 <tr>
@@ -282,152 +552,165 @@
           </table>
         </div>
 
+        <!-- Sales Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
 
-<!-- Sales Pagination -->
-<div class="d-flex justify-content-between align-items-center mt-3">
+          <button class="btn btn-secondary btn-sm"
+                  [disabled]="salesPage === 1"
+                  (click)="previousSalesPage()">
+            Previous
+          </button>
 
-  <button class="btn btn-secondary btn-sm"
-          [disabled]="salesPage === 1"
-          (click)="previousSalesPage()">
-    Previous
-  </button>
+          <span class="small">
+            Page {{ salesPage }} of {{ salesTotalPages }}
+          </span>
 
-  <span class="small">
-    Page {{ salesPage }} of {{ salesTotalPages }}
-  </span>
+          <button class="btn btn-primary btn-sm"
+                  [disabled]="salesPage === salesTotalPages"
+                  (click)="nextSalesPage()">
+            Next
+          </button>
 
-  <button class="btn btn-primary btn-sm"
-          [disabled]="salesPage === salesTotalPages"
-          (click)="nextSalesPage()">
-    Next
-  </button>
-
-</div>
-
-
+        </div>
 
       </div>
 
+      <!-- Expiring Batches and Recent Stock Movements -->
+      <div class="row g-3 mb-4">
 
+        <!-- Expiring Batches -->
+        <div class="col-lg-6">
+          <div class="dashboard-panel h-100">
 
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
 
-<!-- Expiring Batches and Recent Stock Movements -->
-<div class="row g-3 mb-4">
+              <h5 class="mb-0">Upcoming batch expiries</h5>
 
-  <!-- Expiring Batches -->
-  <div class="col-lg-6">
-    <div class="dashboard-panel h-100">
+              <select class="form-select"
+                      style="width: auto;"
+                      [value]="expiryDays"
+                      (change)="expiryDays = $any($event.target).value; updateExpiringBatches()">
 
-      <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
-        <h5 class="mb-0">Batches expiring within</h5>
+                <option value="90">3 months</option>
+                <option value="180">6 months</option>
+                <option value="365">1 year</option>
+                <option value="730">2 years</option>
 
-        <select class="form-select"
-                style="width: auto;"
-                [value]="expiryDays"
-                (change)="expiryDays = $any($event.target).value; updateExpiringBatches()">
+              </select>
 
-          <option value="90">3 months</option>
-          <option value="180">6 months</option>
-          <option value="365">1 year</option>
-          <option value="730">2 years</option>
+            </div>
 
-        </select>
+            <div class="table-responsive">
+              <table class="table dashboard-table">
+
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Batch</th>
+                    <th>Expires</th>
+                    <th>Received Qty</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (batch of expiringBatches; track $index) {
+                    <tr>
+                      <td>{{ batch.product }}</td>
+                      <td>{{ batch.batchNumber }}</td>
+
+                      <td>
+                        {{ batch.expiryDate | date:'dd MMM yyyy' }}
+                      </td>
+
+                      <td>{{ batch.receivedQty | number }}</td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="4"
+                          class="text-center text-muted py-3">
+                        No batches expiring in this period.
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+
+              </table>
+            </div>
+
+            <p class="text-muted small mb-0">
+              Received Qty is the original batch receipt,
+              not the current remaining stock.
+            </p>
+
+          </div>
+        </div>
+
+        <!-- Recent Stock Movements -->
+        <div class="col-lg-6">
+          <div class="dashboard-panel h-100">
+
+            <div class="dashboard-section-heading dashboard-section-heading-bordered">
+              <div>
+                <span class="dashboard-section-kicker">INVENTORY ACTIVITY</span>
+                <h5>Recent Stock Movements</h5>
+              </div>
+              <span class="dashboard-section-symbol section-symbol-teal"
+                    aria-hidden="true">↗</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table dashboard-table">
+
+                <thead>
+                  <tr>
+                    <th>When</th>
+                    <th>Product</th>
+                    <th>Type</th>
+                    <th>Qty</th>
+                    <th>By</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (movement of recentMovements; track $index) {
+                    <tr>
+
+                      <td>
+                        {{ movement.date | date:'dd MMM yyyy, HH:mm' }}
+                      </td>
+
+                      <td>{{ movement.product }}</td>
+
+                      <td>
+                        <span class="badge"
+                              [class.bg-success]="movement.type === 'received'"
+                              [class.bg-primary]="movement.type === 'sold'"
+                              [class.bg-secondary]="movement.type !== 'received' && movement.type !== 'sold'">
+                          {{ movement.type }}
+                        </span>
+                      </td>
+
+                      <td>{{ movement.quantity }}</td>
+                      <td>{{ movement.by }}</td>
+
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="5"
+                          class="text-center text-muted py-3">
+                        No stock movements available.
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+
+              </table>
+            </div>
+
+          </div>
+        </div>
+
       </div>
-
-      <div class="table-responsive">
-        <table class="table dashboard-table">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Batch</th>
-              <th>Expires</th>
-              <th>Received Qty</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            @for (batch of expiringBatches; track $index) {
-              <tr>
-                <td>{{ batch.product }}</td>
-                <td>{{ batch.batchNumber }}</td>
-                <td>
-                  {{ batch.expiryDate | date:'dd MMM yyyy' }}
-                </td>
-                <td>{{ batch.receivedQty | number }}</td>
-              </tr>
-            } @empty {
-              <tr>
-                <td colspan="4"
-                    class="text-center text-muted py-3">
-                  No batches expiring in this period.
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-
-      <p class="text-muted small mb-0">
-        Received Qty is the original batch receipt,
-        not the current remaining stock.
-      </p>
-
-    </div>
-  </div>
-
-  <!-- Recent Stock Movements -->
-  <div class="col-lg-6">
-    <div class="dashboard-panel h-100">
-
-      <h5>Recent Stock Movements</h5>
-
-      <div class="table-responsive">
-        <table class="table dashboard-table">
-          <thead>
-            <tr>
-              <th>When</th>
-              <th>Product</th>
-              <th>Type</th>
-              <th>Qty</th>
-              <th>By</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            @for (movement of recentMovements; track $index) {
-              <tr>
-                <td>
-                  {{ movement.date | date:'dd MMM yyyy, HH:mm' }}
-                </td>
-                <td>{{ movement.product }}</td>
-                <td>
-                  <span class="badge"
-                        [class.bg-success]="movement.type === 'received'"
-                        [class.bg-primary]="movement.type === 'sold'"
-                        [class.bg-secondary]="movement.type !== 'received' && movement.type !== 'sold'">
-                    {{ movement.type }}
-                  </span>
-                </td>
-                <td>{{ movement.quantity }}</td>
-                <td>{{ movement.by }}</td>
-              </tr>
-            } @empty {
-              <tr>
-                <td colspan="5"
-                    class="text-center text-muted py-3">
-                  No stock movements available.
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-
-    </div>
-  </div>
-
-</div>
-
 
       <!-- Categories and Suppliers Overview -->
       <div class="row g-3 mb-4">
@@ -435,6 +718,7 @@
         <div class="col-md-6">
           <div class="dashboard-panel h-100">
 
+            <span class="dashboard-section-kicker">INVENTORY STRUCTURE</span>
             <h5>Categories Overview</h5>
 
             <h3>{{ totalCategories }}</h3>
@@ -449,6 +733,7 @@
         <div class="col-md-6">
           <div class="dashboard-panel h-100">
 
+            <span class="dashboard-section-kicker">PARTNERS</span>
             <h5>Suppliers Overview</h5>
 
             <h3>{{ totalSuppliers }}</h3>

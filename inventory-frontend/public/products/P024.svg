@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="DisplayPort Cable 1.8m product illustration">
+  <title>DisplayPort Cable 1.8m</title>
+  <desc>Gold outline illustration for P024 DisplayPort Cable 1.8m.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M117 140 C124 80 250 72 286 127 C337 204 222 268 140 218 C89 187 112 144 159 150" stroke-width="10"/>
+<path d="M117 140C102 155 109 176 129 180" stroke-width="5"/>
+<rect x="68" y="123" width="55" height="41" rx="4" fill="none"/>
+<rect x="279" y="119" width="57" height="45" rx="4" fill="none"/>
+<circle cx="83" cy="143" r="4" fill="#bb7a23"/>
+<circle cx="321" cy="142" r="4" fill="#bb7a23"/>
+  </g>
+</svg>

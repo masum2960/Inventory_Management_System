@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Heavy Duty Stapler product illustration">
+  <title>Heavy Duty Stapler</title>
+  <desc>Gold outline illustration for P060 Heavy Duty Stapler.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 185L266 118Q290 113 304 135L306 150L131 205Z"/>
+<path d="M92 211L294 194L309 229L104 247Q92 248 92 235Z"/>
+<path d="M97 219 L296 205"/>
+<circle cx="154" cy="220" r="4" fill="#bb7a23"/>
+  </g>
+</svg>

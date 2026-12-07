@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Gel Wrist Rest product illustration">
+  <title>Gel Wrist Rest</title>
+  <desc>Gold outline illustration for P020 Gel Wrist Rest.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M97 219Q97 192 133 192H269Q303 192 303 220V247H97Z"/>
+<path d="M148 193Q152 152 202 150Q253 151 257 193"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Cat6 Ethernet Cable 2m product illustration">
+  <title>Cat6 Ethernet Cable 2m</title>
+  <desc>Gold outline illustration for P021 Cat6 Ethernet Cable 2m.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M117 140 C124 80 250 72 286 127 C337 204 222 268 140 218 C89 187 112 144 159 150" stroke-width="10"/>
+<path d="M117 140C102 155 109 176 129 180" stroke-width="5"/>
+<rect x="62" y="119" width="51" height="45" rx="7" fill="none"/>
+<rect x="279" y="128" width="52" height="44" rx="7" fill="none"/>
+<path d="M74 126 L74 141" stroke-width="3"/>
+<path d="M84 126 L84 141" stroke-width="3"/>
+<path d="M94 126 L94 141" stroke-width="3"/>
+<path d="M293 134 L293 150" stroke-width="3"/>
+<path d="M303 134 L303 150" stroke-width="3"/>
+<path d="M313 134 L313 150" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Cable Management Tidy Pack product illustration">
+  <title>Cable Management Tidy Pack</title>
+  <desc>Gold outline illustration for P031 Cable Management Tidy Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="84" y="127" width="233" height="130" rx="13" fill="none"/>
+<path d="M110 164H287"/>
+<path d="M153 178Q195 152 232 182Q251 195 234 219Q200 246 172 221"/>
+<rect x="126" y="106" width="146" height="21" rx="5" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Mesh Back Task Chair product illustration">
+  <title>Mesh Back Task Chair</title>
+  <desc>Gold outline illustration for P036 Mesh Back Task Chair.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M137 79H266Q286 79 286 103V199H114V103Q114 79 137 79Z"/>
+<path d="M114 160H83Q70 160 70 181V228H330V181Q330 160 317 160H286"/>
+<path d="M200 228 L200 270"/>
+<path d="M145 285 L255 285"/>
+<path d="M166 270 L146 285"/>
+<path d="M234 270 L254 285"/>
+<path d="M142 105 L259 105" stroke-width="3"/>
+<path d="M142 130 L259 130" stroke-width="3"/>
+<path d="M142 155 L259 155" stroke-width="3"/>
+<path d="M142 180 L259 180" stroke-width="3"/>
+  </g>
+</svg>

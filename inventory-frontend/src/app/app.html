@@ -2,10 +2,18 @@
   <div class="container-fluid">
 
     
-    <button type="button"
-        class="navbar-brand text-white bg-transparent border-0 p-0"
-        (click)="showPage('dashboard')">
-      Inventory Management
+    
+   <button
+     type="button"
+     class="navbar-brand inventory-navbar-brand bg-transparent border-0 p-0"
+     (click)="showPage('dashboard')">
+
+     <span class="inventory-nav-logo" aria-hidden="true">▣</span>
+
+     <span class="inventory-nav-name">
+    Inventory<span>Hub</span>
+     </span>
+
     </button>
 
 
@@ -52,11 +60,15 @@
 </nav>
 
 @if (auth.isLoggedIn() && (currentPage === 'dashboard' || currentPage === 'login')) {
-  <app-dashboard></app-dashboard>
+  <app-dashboard
+    (stockProductClick)="openLowStockProduct($event)">
+  </app-dashboard>
 }
 
 @if (auth.isLoggedIn() && currentPage === 'products') {
-  <app-products></app-products>
+  <app-products
+    [stockProductId]="selectedStockProductId">
+  </app-products>
 }
 
 @if (auth.isLoggedIn() && currentPage === 'categories') {

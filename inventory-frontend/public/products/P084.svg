@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Punched Pockets 100 Pack product illustration">
+  <title>Punched Pockets 100 Pack</title>
+  <desc>Gold outline illustration for P084 Punched Pockets 100 Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="120" y="90" width="169" height="187" rx="6" fill="none"/>
+<rect x="98" y="110" width="169" height="187" rx="6" fill="none"/>
+<circle cx="109" cy="140" r="4" fill="none"/>
+<circle cx="109" cy="170" r="4" fill="none"/>
+<circle cx="109" cy="200" r="4" fill="none"/>
+<circle cx="109" cy="230" r="4" fill="none"/>
+<circle cx="109" cy="260" r="4" fill="none"/>
+  </g>
+</svg>

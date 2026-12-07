@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Network Cable Tester product illustration">
+  <title>Network Cable Tester</title>
+  <desc>Gold outline illustration for P034 Network Cable Tester.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="126" y="98" width="146" height="161" rx="19" fill="none"/>
+<rect x="153" y="118" width="92" height="45" rx="7" fill="none"/>
+<rect x="148" y="193" width="43" height="34" rx="5" fill="none"/>
+<rect x="209" y="193" width="43" height="34" rx="5" fill="none"/>
+<circle cx="200" cy="179" r="4" fill="#bb7a23"/>
+<path d="M200 100 L200 84"/>
+  </g>
+</svg>

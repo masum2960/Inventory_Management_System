@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Standard Desk 140cm product illustration">
+  <title>Standard Desk 140cm</title>
+  <desc>Gold outline illustration for P038 Standard Desk 140cm.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="145" width="272" height="25" rx="6" fill="none"/>
+<path d="M100 171 L100 262"/>
+<path d="M300 171 L300 262"/>
+<path d="M100 243 L300 243"/>
+<rect x="226" y="177" width="63" height="61" rx="4" fill="none"/>
+<path d="M226 207 L289 207"/>
+<circle cx="259" cy="190" r="3" fill="#bb7a23"/>
+<circle cx="259" cy="226" r="3" fill="#bb7a23"/>
+  </g>
+</svg>

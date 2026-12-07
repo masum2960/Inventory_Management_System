@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Glue Stick 10 Pack product illustration">
+  <title>Glue Stick 10 Pack</title>
+  <desc>Gold outline illustration for P069 Glue Stick 10 Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="141" y="116" width="112" height="141" rx="10" fill="none"/>
+<rect x="156" y="85" width="83" height="31" rx="7" fill="none"/>
+<rect x="148" y="258" width="100" height="22" rx="6" fill="none"/>
+<path d="M168 190 L225 190" stroke-width="4"/>
+  </g>
+</svg>

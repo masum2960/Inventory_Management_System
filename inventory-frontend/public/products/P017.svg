@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Power Bank 10000mAh product illustration">
+  <title>Power Bank 10000mAh</title>
+  <desc>Gold outline illustration for P017 Power Bank 10000mAh.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="126" y="88" width="148" height="184" rx="22" fill="none"/>
+<rect x="174" y="101" width="51" height="10" rx="3" fill="none"/>
+<path d="M218 132 L178 189 H201 L187 234 L235 169 H213Z"/>
+<circle cx="251" cy="250" r="4" fill="#bb7a23"/>
+  </g>
+</svg>

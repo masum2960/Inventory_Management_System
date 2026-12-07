@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="CO2 Fire Extinguisher 2kg product illustration">
+  <title>CO2 Fire Extinguisher 2kg</title>
+  <desc>Gold outline illustration for P095 CO2 Fire Extinguisher 2kg.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 128H234Q252 128 252 155V275H147V155Q147 128 166 128Z"/>
+<rect x="169" y="108" width="61" height="20" rx="6" fill="none"/>
+<path d="M190 106L175 83Q168 68 185 65H240"/>
+<path d="M240 65H273V97"/>
+<path d="M252 130C296 158 308 184 293 219"/>
+<circle cx="200" cy="188" r="22" fill="none"/>
+<path d="M200 174L190 195H205L197 211"/>
+  </g>
+</svg>

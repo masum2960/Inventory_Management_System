@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Instant Coffee 750g product illustration">
+  <title>Instant Coffee 750g</title>
+  <desc>Gold outline illustration for P096 Instant Coffee 750g.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="115" y="106" width="171" height="166" rx="19" fill="none"/>
+<rect x="131" y="86" width="138" height="21" rx="4" fill="none"/>
+<path d="M174 170Q162 189 191 202Q211 216 227 189Q236 169 208 154"/>
+<circle cx="209" cy="183" r="6" fill="none"/>
+  </g>
+</svg>

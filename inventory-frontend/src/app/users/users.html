@@ -1,119 +1,106 @@
-
-<div class="container mt-4">
-
-  <h2>Users Management</h2>
+<section class="inventory-page">
+  <header class="iv-hero">
+    <div>
+      <div class="iv-eyebrow">INVENTORYHUB / ACCESS CONTROL</div>
+      <h1>User Management</h1>
+      <p>Review user accounts, roles and contact information.</p>
+    </div>
+    <div class="iv-hero-count">
+      <span>USERS LOADED</span>
+      <strong>{{ users.length }}</strong>
+    </div>
+  </header>
 
   @if (errorMessage) {
-    <div class="alert alert-danger mt-3">
-      {{ errorMessage }}
-    </div>
+    <div class="alert alert-danger iv-alert" role="alert">{{ errorMessage }}</div>
+  }
+  @if (userMessage) {
+    <div class="alert alert-info iv-alert" role="status">{{ userMessage }}</div>
   }
 
-  <div class="mb-3 mt-3">
-    <label class="form-label">Search Users</label>
-
-    <input type="text"
-           class="form-control"
-           placeholder="Search by name, user ID or email..."
-           [value]="searchTerm"
-           (input)="searchTerm = $any($event.target).value; searchUsers()">
-  </div>
-
-
-@if (userMessage) {
-  <div class="alert alert-info">
-    {{ userMessage }}
-  </div>
-}
-
-@if (editingUserId) {
-  <div class="card mb-4">
-    <div class="card-header bg-primary text-white">
-      Edit User: {{ editingUserId }}
+  <div class="iv-toolbar">
+    <div class="iv-toolbar-heading">
+      <span class="iv-overline">ACCOUNT DIRECTORY</span>
+      <h2>All Users</h2>
+      <p>Find users by name, ID or email address.</p>
     </div>
-
-    <div class="card-body">
-
-      <label class="form-label">Name</label>
-      <input class="form-control mb-3"
-             [(ngModel)]="editUser.name">
-
-      <label class="form-label">Email</label>
-      <input type="email" class="form-control mb-3"
-             [(ngModel)]="editUser.email">
-
-      <button class="btn btn-primary me-2"
-              [disabled]="savingEdit"
-              (click)="saveEdit()">
-        {{ savingEdit ? 'Saving...' : 'Save Changes' }}
-      </button>
-
-      <button class="btn btn-secondary"
-              (click)="editingUserId = ''">
-        Cancel
-      </button>
-
+    <div class="iv-toolbar-controls">
+      <div class="iv-search">
+        <label class="visually-hidden" for="userSearch">Search users</label>
+        <span class="iv-search-symbol" aria-hidden="true">⌕</span>
+        <input id="userSearch" type="search" class="form-control"
+               placeholder="Search by name, user ID or email..."
+               [value]="searchTerm"
+               (input)="searchTerm = $any($event.target).value; searchUsers()">
+      </div>
     </div>
   </div>
-}
 
+  @if (editingUserId) {
+    <section class="iv-form-card" aria-label="Edit user form">
+      <div class="iv-form-header">
+        <div><span class="iv-overline">ACCOUNT DETAILS</span><h3>Edit User: {{ editingUserId }}</h3></div>
+        <button type="button" class="iv-close-button" (click)="editingUserId = ''" aria-label="Close user form">×</button>
+      </div>
+      <div class="iv-form-grid">
+        <div class="iv-field">
+          <label for="editUserName">Name</label>
+          <input id="editUserName" class="form-control" [(ngModel)]="editUser.name" placeholder="Enter full name">
+        </div>
+        <div class="iv-field">
+          <label for="editUserEmail">Email</label>
+          <input id="editUserEmail" type="email" class="form-control" [(ngModel)]="editUser.email" placeholder="Enter email address">
+        </div>
+      </div>
+      <div class="iv-form-actions">
+        <button type="button" class="iv-save-button" [disabled]="savingEdit" (click)="saveEdit()">
+          {{ savingEdit ? 'Saving...' : 'Save Changes' }}
+        </button>
+        <button type="button" class="iv-neutral-button" [disabled]="savingEdit" (click)="editingUserId = ''">Cancel</button>
+      </div>
+    </section>
+  }
 
-  <div class="table-responsive">
-    <table class="table table-striped table-bordered">
-      <thead class="table-dark">
-        <tr>
-          <th>User ID</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        @for (user of pagedUsers; track user.user_id) {
-          <tr>
-            <td>{{ user.user_id }}</td>
-            <td>{{ user.name }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.role }}</td>
-            <td>
-              <button class="btn btn-sm btn-outline-primary me-2"
-                      (click)="startEdit(user)">
-                Edit
-              </button>
-              <button class="btn btn-sm btn-outline-danger"
-                      [disabled]="deletingId === user.user_id"
-                      (click)="deleteUser(user)">
-                Delete
-              </button>
-            </td>
-          </tr>
-        } @empty {
-          <tr>
-            <td colspan="5" class="text-center">
-              No users found.
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-
-  <div class="d-flex justify-content-between align-items-center mt-3 mb-4">
-    <button class="btn btn-secondary"
-            [disabled]="pageNumber === 1"
-            (click)="previousPage()">
-      Previous
-    </button>
-
-    <span>Page {{ pageNumber }}</span>
-
-    <button class="btn btn-primary"
-            [disabled]="pageNumber * pageSize >= filteredUsers.length"
-            (click)="nextPage()">
-      Next
-    </button>
-  </div>
-
-</div>
+  <section class="iv-table-card">
+    <div class="iv-table-heading">
+      <div><h3>Registered Users</h3><p>{{ filteredUsers.length }} matching users</p></div>
+      <span class="iv-table-pill">{{ pageSize }} per page</span>
+    </div>
+    <div class="table-responsive">
+      <table class="iv-table">
+        <thead><tr>
+          <th scope="col">User ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Role</th>
+          <th scope="col" class="iv-actions-heading">Actions</th>
+        </tr></thead>
+        <tbody>
+          @for (user of pagedUsers; track user.user_id) {
+            <tr>
+              <td><span class="iv-id">{{ user.user_id }}</span></td>
+              <td class="iv-name-cell"><span class="iv-avatar">{{ user.name ? user.name.charAt(0).toUpperCase() : 'U' }}</span><span>{{ user.name }}</span></td>
+              <td class="iv-email-cell">{{ user.email || '—' }}</td>
+              <td><span class="iv-status" [class.is-admin]="user.role === 'admin'" [class.is-staff]="user.role !== 'admin'">{{ user.role || 'Unknown' }}</span></td>
+              <td><div class="iv-actions">
+                <button type="button" class="iv-edit-button" (click)="startEdit(user)">Edit</button>
+                <button type="button" class="iv-delete-button" [disabled]="deletingId === user.user_id" (click)="deleteUser(user)">
+                  {{ deletingId === user.user_id ? 'Deleting...' : 'Delete' }}
+                </button>
+              </div></td>
+            </tr>
+          } @empty {
+            <tr><td class="iv-empty" colspan="5">No users found. Try a different search.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="iv-pagination">
+      <span>Page {{ pageNumber }} · {{ filteredUsers.length }} results</span>
+      <div class="iv-page-buttons">
+        <button type="button" [disabled]="pageNumber === 1" (click)="previousPage()">Previous</button>
+        <button type="button" class="iv-next-button" [disabled]="pageNumber * pageSize >= filteredUsers.length" (click)="nextPage()">Next</button>
+      </div>
+    </div>
+  </section>
+</section>

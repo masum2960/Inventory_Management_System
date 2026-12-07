@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="A5 Hardback Notebook product illustration">
+  <title>A5 Hardback Notebook</title>
+  <desc>Gold outline illustration for P057 A5 Hardback Notebook.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="113" y="70" width="174" height="212" rx="9" fill="none"/>
+<path d="M138 74 L138 279"/>
+<path d="M162 113 L262 113" stroke-width="3"/>
+<path d="M162 147 L262 147" stroke-width="3"/>
+<path d="M162 181 L262 181" stroke-width="3"/>
+<path d="M162 215 L262 215" stroke-width="3"/>
+<path d="M162 249 L262 249" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,141 +1,126 @@
-
-<div class="container mt-4">
-
-  <h2>Categories Management</h2>
-
-  @if (message) {
-    <div class="alert alert-info mt-3">{{ message }}</div>
-  }
+<section class="inventory-page">
+  <header class="iv-hero">
+    <div>
+      <div class="iv-eyebrow">INVENTORYHUB / CATALOG</div>
+      <h1>Category Management</h1>
+      <p>Organise the product categories used across your inventory.</p>
+    </div>
+    <div class="iv-hero-count">
+      <span>CATEGORIES LOADED</span>
+      <strong>{{ categories.length }}</strong>
+    </div>
+  </header>
 
   @if (errorMessage) {
-    <div class="alert alert-danger">{{ errorMessage }}</div>
+    <div class="alert alert-danger iv-alert" role="alert">{{ errorMessage }}</div>
+  }
+  @if (message) {
+    <div class="alert alert-info iv-alert" role="status">{{ message }}</div>
   }
 
-  @if (auth.isAdmin()) {
-    <button class="btn btn-success mt-3 mb-3"
-            (click)="addCategory()">
-      Add Category
-    </button>
-  }
+  <div class="iv-toolbar">
+    <div class="iv-toolbar-heading">
+      <span class="iv-overline">CATEGORY DIRECTORY</span>
+      <h2>All Categories</h2>
+      <p>Search, review and maintain category information.</p>
+    </div>
+    <div class="iv-toolbar-controls">
+      <div class="iv-search">
+        <label class="visually-hidden" for="categorySearch">Search categories</label>
+        <span class="iv-search-symbol" aria-hidden="true">⌕</span>
+        <input id="categorySearch" type="search" class="form-control"
+               placeholder="Search by category name..."
+               [value]="searchTerm"
+               (input)="searchTerm = $any($event.target).value; searchCategories()">
+      </div>
+      @if (auth.isAdmin()) {
+        <button type="button" class="iv-add-button" (click)="addCategory()">+ Add Category</button>
+      }
+    </div>
+  </div>
 
   @if (auth.isAdmin() && showForm) {
-    <div class="card mb-4">
-
-      <div class="card-header">
-        {{ editingId ? 'Edit Category' : 'Add Category' }}
+    <section class="iv-form-card" aria-label="Category form">
+      <div class="iv-form-header">
+        <div>
+          <span class="iv-overline">CATEGORY DETAILS</span>
+          <h3>{{ editingId ? 'Edit Category' : 'Add New Category' }}</h3>
+        </div>
+        <button type="button" class="iv-close-button" (click)="showForm = false" aria-label="Close category form">×</button>
       </div>
-
-      <div class="card-body">
-
-        <label class="form-label">Category ID</label>
-        <input class="form-control mb-3"
-               [(ngModel)]="formData.category_id"
-               [disabled]="!!editingId">
-
-        <label class="form-label">Name</label>
-        <input class="form-control mb-3"
-               [(ngModel)]="formData.name">
-
-        <label class="form-label">Slug</label>
-        <input class="form-control mb-3"
-               [(ngModel)]="formData.slug">
-
-        <label class="form-label">Description</label>
-        <textarea class="form-control mb-3"
-                  [(ngModel)]="formData.description"></textarea>
-
-        <button class="btn btn-primary me-2"
-                [disabled]="saving"
-                (click)="saveCategory()">
-          {{ saving ? 'Saving...' : 'Save Category' }}
-        </button>
-
-        <button class="btn btn-secondary"
-                (click)="showForm = false">
-          Cancel
-        </button>
-
+      <div class="iv-form-grid">
+        <div class="iv-field">
+          <label for="categoryId">Category ID <span class="iv-required">*</span></label>
+          <input id="categoryId" class="form-control" [(ngModel)]="formData.category_id"
+                 [disabled]="!!editingId" placeholder="e.g. C101">
+        </div>
+        <div class="iv-field">
+          <label for="categoryName">Category Name <span class="iv-required">*</span></label>
+          <input id="categoryName" class="form-control" [(ngModel)]="formData.name"
+                 placeholder="Enter category name">
+        </div>
+        <div class="iv-field iv-wide">
+          <label for="categorySlug">Slug</label>
+          <input id="categorySlug" class="form-control" [(ngModel)]="formData.slug"
+                 placeholder="e.g. computer-accessories">
+        </div>
+        <div class="iv-field iv-wide">
+          <label for="categoryDescription">Description</label>
+          <textarea id="categoryDescription" class="form-control" rows="3"
+                    [(ngModel)]="formData.description" placeholder="Brief category description"></textarea>
+        </div>
       </div>
-    </div>
+      <div class="iv-form-actions">
+        <button type="button" class="iv-save-button" [disabled]="saving" (click)="saveCategory()">
+          {{ saving ? 'Saving...' : (editingId ? 'Save Changes' : 'Save Category') }}
+        </button>
+        <button type="button" class="iv-neutral-button" [disabled]="saving" (click)="showForm = false">Cancel</button>
+      </div>
+    </section>
   }
 
-  <div class="mb-3">
-    <label class="form-label">Search Categories</label>
-
-    <input type="text"
-           class="form-control"
-           placeholder="Search by category name..."
-           [value]="searchTerm"
-           (input)="searchTerm = $any($event.target).value; searchCategories()">
-  </div>
-
-  <div class="table-responsive">
-    <table class="table table-striped table-bordered">
-
-      <thead class="table-dark">
-        <tr>
-          <th>Category ID</th>
-          <th>Name</th>
-          <th>Slug</th>
-          <th>Description</th>
-          @if (auth.isAdmin()) {
-            <th>Actions</th>
+  <section class="iv-table-card">
+    <div class="iv-table-heading">
+      <div><h3>Category List</h3><p>{{ filteredCategories.length }} matching categories</p></div>
+      <span class="iv-table-pill">{{ pageSize }} per page</span>
+    </div>
+    <div class="table-responsive">
+      <table class="iv-table">
+        <thead><tr>
+          <th scope="col">Category ID</th>
+          <th scope="col">Category Name</th>
+          <th scope="col">Slug</th>
+          <th scope="col">Description</th>
+          @if (auth.isAdmin()) { <th scope="col" class="iv-actions-heading">Actions</th> }
+        </tr></thead>
+        <tbody>
+          @for (category of pagedCategories; track category.category_id) {
+            <tr>
+              <td><span class="iv-id">{{ category.category_id }}</span></td>
+              <td class="iv-name-cell"><span class="iv-avatar">{{ category.name ? category.name.charAt(0).toUpperCase() : 'C' }}</span><span>{{ category.name }}</span></td>
+              <td><span class="iv-neutral-chip">{{ category.slug || '—' }}</span></td>
+              <td class="iv-description" [title]="category.description || ''">{{ category.description || '—' }}</td>
+              @if (auth.isAdmin()) {
+                <td><div class="iv-actions">
+                  <button type="button" class="iv-edit-button" (click)="editCategory(category)">Edit</button>
+                  <button type="button" class="iv-delete-button" [disabled]="deletingId === category.category_id" (click)="deleteCategory(category)">
+                    {{ deletingId === category.category_id ? 'Deleting...' : 'Delete' }}
+                  </button>
+                </div></td>
+              }
+            </tr>
+          } @empty {
+            <tr><td class="iv-empty" [attr.colspan]="auth.isAdmin() ? 5 : 4">No categories found. Try a different search.</td></tr>
           }
-        </tr>
-      </thead>
-
-      <tbody>
-        @for (category of pagedCategories; track category.category_id) {
-          <tr>
-            <td>{{ category.category_id }}</td>
-            <td>{{ category.name }}</td>
-            <td>{{ category.slug }}</td>
-            <td>{{ category.description }}</td>
-
-            @if (auth.isAdmin()) {
-              <td>
-                <button class="btn btn-warning btn-sm me-2"
-                        (click)="editCategory(category)">
-                  Edit
-                </button>
-
-                <button class="btn btn-danger btn-sm"
-                        [disabled]="deletingId === category.category_id"
-                        (click)="deleteCategory(category)">
-                  Delete
-                </button>
-              </td>
-            }
-          </tr>
-        } @empty {
-          <tr>
-            <td [attr.colspan]="auth.isAdmin() ? 5 : 4"
-                class="text-center">
-              No categories found.
-            </td>
-          </tr>
-        }
-      </tbody>
-
-    </table>
-  </div>
-
-  <div class="d-flex justify-content-between align-items-center mt-3 mb-4">
-
-    <button class="btn btn-secondary"
-            [disabled]="pageNumber === 1"
-            (click)="previousPage()">
-      Previous
-    </button>
-
-    <span>Page {{ pageNumber }}</span>
-
-    <button class="btn btn-primary"
-            [disabled]="pageNumber * pageSize >= filteredCategories.length"
-            (click)="nextPage()">
-      Next
-    </button>
-
-  </div>
-
-</div>
+        </tbody>
+      </table>
+    </div>
+    <div class="iv-pagination">
+      <span>Page {{ pageNumber }} · {{ filteredCategories.length }} results</span>
+      <div class="iv-page-buttons">
+        <button type="button" [disabled]="pageNumber === 1" (click)="previousPage()">Previous</button>
+        <button type="button" class="iv-next-button" [disabled]="pageNumber * pageSize >= filteredCategories.length" (click)="nextPage()">Next</button>
+      </div>
+    </div>
+  </section>
+</section>

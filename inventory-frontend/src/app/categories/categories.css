@@ -1,0 +1,563 @@
+/* InventoryHub management pages — navy / orange / white */
+:host {
+    display: block;
+}
+
+.inventory-page {
+    max-width: 1370px;
+    margin: 0 auto;
+    padding: 22px 18px 44px;
+    color: #18314d;
+}
+
+.iv-hero {
+    background: linear-gradient(114deg, #14263d 0%, #183c59 72%, #1c516d 100%);
+    border-radius: 16px;
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    box-shadow: 0 8px 23px rgba(17, 45, 70, .12);
+}
+
+.iv-eyebrow,
+.iv-overline {
+    display: block;
+    color: #e68d18;
+    font-size: 10px;
+    letter-spacing: 1.45px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.iv-hero .iv-eyebrow {
+    color: #ffb14d;
+}
+
+.iv-hero h1 {
+    font-size: clamp(23px, 2.2vw, 30px);
+    line-height: 1.25;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.iv-hero p {
+    color: #c6d5e1;
+    font-size: 13px;
+    margin: 0;
+}
+
+.iv-hero-count {
+    min-width: 146px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 12px;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, .08);
+    text-align: center;
+}
+
+.iv-hero-count span {
+    display: block;
+    font-size: 10px;
+    color: #d7e8f3;
+    letter-spacing: .9px;
+    font-weight: 700;
+}
+
+.iv-hero-count strong {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-top: 3px;
+}
+
+.iv-alert {
+    margin: 16px 0 0;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.iv-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 27px 0 18px;
+}
+
+.iv-toolbar-heading h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.iv-toolbar-heading p {
+    color: #7b8a9d;
+    font-size: 13px;
+    margin: 0;
+}
+
+.iv-toolbar-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.iv-search {
+    position: relative;
+    min-width: min(300px, 100%);
+}
+
+.iv-search input {
+    padding: 11px 15px 11px 36px;
+    min-height: 44px;
+    border: 1px solid #dbe4ee;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.iv-search input:focus,
+.iv-field .form-control:focus {
+    border-color: #e89528;
+    box-shadow: 0 0 0 3px rgba(241, 151, 30, .14);
+}
+
+.iv-search-symbol {
+    position: absolute;
+    left: 12px;
+    top: 9px;
+    color: #8c99a9;
+    font-size: 24px;
+    line-height: 1;
+    z-index: 1;
+}
+
+.iv-add-button,
+.iv-save-button {
+    background: #ee8e13;
+    border: 1px solid #e28b1b;
+    color: #fff;
+    border-radius: 9px;
+    min-height: 44px;
+    padding: 10px 19px;
+    font-weight: 750;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.iv-add-button:hover,
+.iv-save-button:hover:not(:disabled) {
+    background: #d97b05;
+}
+
+.iv-form-card,
+.iv-table-card {
+    background: #fff;
+    border: 1px solid #e7edf2;
+    border-radius: 14px;
+    box-shadow: 0 4px 17px rgba(26, 52, 82, .05);
+    overflow: hidden;
+}
+
+.iv-form-card {
+    margin-bottom: 20px;
+    padding: 23px 25px;
+}
+
+.iv-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.iv-form-header h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.iv-close-button {
+    background: #f4f7fb;
+    border: 0;
+    border-radius: 7px;
+    font-size: 24px;
+    line-height: 1;
+    color: #708095;
+    padding: 5px 11px;
+    cursor: pointer;
+}
+
+.iv-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.iv-field {
+    min-width: 0;
+}
+
+.iv-field.iv-wide {
+    grid-column: 1 / -1;
+}
+
+.iv-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #314760;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.iv-required {
+    color: #dc6c11;
+}
+
+.iv-field .form-control {
+    min-height: 43px;
+    border: 1px solid #dbe4ee;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.iv-field textarea.form-control {
+    min-height: 90px;
+}
+
+.iv-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.iv-neutral-button {
+    border: 1px solid #dfe6ee;
+    border-radius: 9px;
+    background: #f7f9fc;
+    color: #52677e;
+    padding: 10px 19px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.iv-save-button:disabled,
+.iv-neutral-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.iv-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px 17px;
+    gap: 12px;
+}
+
+.iv-table-heading h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.iv-table-heading p {
+    color: #8391a3;
+    font-size: 12px;
+    margin: 0;
+}
+
+.iv-table-pill {
+    background: #fff3e2;
+    color: #bc6b02;
+    padding: 6px 11px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.iv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.iv-table th {
+    background: #f5f8fc;
+    color: #596e86;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: .45px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 14px 17px;
+    border-block: 1px solid #e8eef4;
+    white-space: nowrap;
+}
+
+.iv-table td {
+    padding: 14px 17px;
+    border-bottom: 1px solid #edf1f5;
+    color: #40546d;
+    vertical-align: middle;
+}
+
+.iv-table tbody tr:hover {
+    background: #fbfcfe;
+}
+
+.iv-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.iv-id {
+    color: #1d3956;
+    background: #eff4f9;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.iv-name-cell {
+    color: #1d314b !important;
+    font-weight: 750;
+    min-width: 175px;
+}
+
+.iv-name-cell>span:last-child {
+    vertical-align: middle;
+}
+
+.iv-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    margin-right: 10px;
+    border-radius: 9px;
+    background: #e6f4f1;
+    color: #15806d;
+    font-size: 12px;
+    font-weight: 800;
+    vertical-align: middle;
+}
+
+.iv-neutral-chip {
+    background: #f4f6fa;
+    border-radius: 6px;
+    padding: 5px 9px;
+    color: #596c84;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.iv-description {
+    max-width: 320px;
+    color: #748297 !important;
+}
+
+.iv-email-cell {
+    overflow-wrap: anywhere;
+}
+
+.iv-status {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #f1f4f8;
+    color: #596b80;
+    text-transform: capitalize;
+}
+
+.iv-status.is-active {
+    background: #ddf7eb;
+    color: #087c55;
+}
+
+.iv-status.is-hold {
+    background: #fff0d8;
+    color: #a36006;
+}
+
+.iv-status.is-admin {
+    background: #e6edff;
+    color: #3653aa;
+}
+
+.iv-status.is-staff {
+    background: #e3f6f2;
+    color: #177d6d;
+}
+
+.iv-actions-heading {
+    text-align: right !important;
+}
+
+.iv-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.iv-edit-button,
+.iv-delete-button {
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 750;
+    padding: 7px 11px;
+    white-space: nowrap;
+}
+
+.iv-edit-button {
+    background: #eaf2ff;
+    color: #2d65ae;
+    border: 1px solid #d5e5fb;
+}
+
+.iv-edit-button:hover {
+    background: #dbeafd;
+}
+
+.iv-delete-button {
+    background: #fff0f0;
+    color: #bf4b4b;
+    border: 1px solid #f6dddd;
+}
+
+.iv-delete-button:hover:not(:disabled) {
+    background: #ffdddd;
+}
+
+.iv-delete-button:disabled {
+    opacity: .55;
+}
+
+.iv-empty {
+    text-align: center;
+    color: #8491a3 !important;
+    padding: 32px !important;
+}
+
+.iv-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 24px;
+    border-top: 1px solid #edf1f5;
+    font-size: 12px;
+    color: #73849a;
+}
+
+.iv-page-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.iv-page-buttons button {
+    border-radius: 8px;
+    border: 1px solid #dfe7ef;
+    background: #fff;
+    color: #3f536c;
+    padding: 8px 14px;
+    font-weight: 750;
+    font-size: 12px;
+}
+
+.iv-page-buttons button.iv-next-button {
+    background: #fff0dc;
+    border-color: #ffdfad;
+    color: #ab6200;
+}
+
+.iv-page-buttons button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid #e7a13e;
+    outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+    .iv-hero {
+        padding: 22px;
+    }
+
+    .iv-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .iv-field.iv-wide {
+        grid-column: auto;
+    }
+
+    .iv-toolbar {
+        align-items: stretch;
+    }
+
+    .iv-toolbar-controls,
+    .iv-search {
+        width: 100%;
+    }
+
+    .iv-search {
+        flex: 1;
+    }
+}
+
+@media (max-width: 560px) {
+    .inventory-page {
+        padding: 15px 8px 30px;
+    }
+
+    .iv-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+
+    .iv-hero-count {
+        align-self: flex-start;
+    }
+
+    .iv-toolbar-heading h2 {
+        font-size: 19px;
+    }
+
+    .iv-add-button {
+        width: 100%;
+    }
+
+    .iv-form-card {
+        padding: 17px;
+    }
+
+    .iv-table-heading {
+        padding: 15px;
+    }
+
+    .iv-pagination {
+        padding: 13px;
+    }
+
+    .iv-actions {
+        justify-content: flex-start;
+    }
+}

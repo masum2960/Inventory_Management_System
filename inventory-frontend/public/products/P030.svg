@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="8-Port Gigabit Switch product illustration">
+  <title>8-Port Gigabit Switch</title>
+  <desc>Gold outline illustration for P030 8-Port Gigabit Switch.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="68" y="139" width="264" height="90" rx="11" fill="none"/>
+<path d="M85 177 L314 177"/>
+<rect x="88" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<rect x="111" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<rect x="134" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<rect x="157" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<rect x="180" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<rect x="203" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<rect x="226" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<rect x="249" y="186" width="16" height="24" rx="3" fill="none" stroke-width="3"/>
+<circle cx="292" cy="157" r="4" fill="#bb7a23"/>
+  </g>
+</svg>

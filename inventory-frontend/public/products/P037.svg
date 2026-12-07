@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Height Adjustable Desk product illustration">
+  <title>Height Adjustable Desk</title>
+  <desc>Gold outline illustration for P037 Height Adjustable Desk.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="145" width="272" height="25" rx="6" fill="none"/>
+<path d="M100 171 L100 262"/>
+<path d="M300 171 L300 262"/>
+<path d="M100 243 L300 243"/>
+<path d="M100 191H77V218H100"/>
+<path d="M300 191H323V218H300"/>
+<path d="M181 119 L181 87"/>
+<path d="M164 101L181 85L198 101"/>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+
+/* InventoryHub navigation */
+nav.navbar {
+  background: linear-gradient(
+    100deg,
+    #102a47 0%,
+    #174977 100%
+  ) !important;
+
+  min-height: 58px;
+  padding: 9px 18px;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.14);
+  border-bottom: 2px solid #ea7600;
+}
+
+/* Brand button */
+.inventory-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Orange logo */
+.inventory-nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #ffffff;
+
+  border-radius: 9px;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+/* Brand text */
+.inventory-nav-name {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.inventory-nav-name span {
+  color: #ff9b21;
+}
+
+/* Navbar links */
+nav.navbar .nav-link {
+  color: #e2e8f0 !important;
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+nav.navbar .nav-link:hover,
+nav.navbar .nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+}
+
+.inventory-navbar-brand:focus-visible {
+  outline: 2px solid #ff9b21;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  nav.navbar {
+    padding: 10px 14px;
+  }
+
+  .inventory-nav-name {
+    font-size: 18px;
+  }
+
+  .inventory-nav-logo {
+    width: 31px;
+    height: 31px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav.navbar .nav-link {
+    transition: none;
+  }
+}

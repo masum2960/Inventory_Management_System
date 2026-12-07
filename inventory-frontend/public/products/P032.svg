@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Velcro Cable Ties 100 Pack product illustration">
+  <title>Velcro Cable Ties 100 Pack</title>
+  <desc>Gold outline illustration for P032 Velcro Cable Ties 100 Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 112 Q80 135 108 169 Q128 191 105 231" stroke-width="11"/>
+<path d="M140 112 Q128 135 156 169 Q176 191 153 231" stroke-width="11"/>
+<path d="M188 112 Q176 135 204 169 Q224 191 201 231" stroke-width="11"/>
+<path d="M236 112 Q224 135 252 169 Q272 191 249 231" stroke-width="11"/>
+<path d="M284 112 Q272 135 300 169 Q320 191 297 231" stroke-width="11"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Paper Clips 1000 Pack product illustration">
+  <title>Paper Clips 1000 Pack</title>
+  <desc>Gold outline illustration for P066 Paper Clips 1000 Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M129 184V124Q129 99 153 99Q178 99 178 124V179Q178 196 162 196Q150 196 150 181V127" stroke-width="7"/>
+<path d="M222 253V193Q222 168 246 168Q271 168 271 193V248Q271 265 255 265Q243 265 243 250V196" stroke-width="7"/>
+<path d="M123 277V217Q123 192 147 192Q172 192 172 217V272Q172 289 156 289Q144 289 144 274V220" stroke-width="7"/>
+  </g>
+</svg>

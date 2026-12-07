@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Large Mouse Mat product illustration">
+  <title>Large Mouse Mat</title>
+  <desc>Gold outline illustration for P019 Large Mouse Mat.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="63" y="125" width="274" height="123" rx="26" fill="none"/>
+<path d="M200 85 Q134 85 134 162 V217 Q134 268 200 268 Q266 268 266 217 V162 Q266 85 200 85Z"/>
+<path d="M200 88 L200 156"/>
+<path d="M134 164 L266 164"/>
+<rect x="188" y="119" width="24" height="32" rx="8" fill="none"/>
+  </g>
+</svg>

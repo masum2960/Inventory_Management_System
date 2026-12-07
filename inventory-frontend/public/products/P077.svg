@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Colour Toner Set 4 Pack product illustration">
+  <title>Colour Toner Set 4 Pack</title>
+  <desc>Gold outline illustration for P077 Colour Toner Set 4 Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="70" y="137" width="260" height="108" rx="17" fill="none"/>
+<rect x="115" y="107" width="173" height="32" rx="9" fill="none"/>
+<path d="M90 211 L308 211"/>
+<circle cx="137" cy="174" r="13" fill="none"/>
+<circle cx="201" cy="174" r="13" fill="none"/>
+<circle cx="265" cy="174" r="13" fill="none"/>
+  </g>
+</svg>

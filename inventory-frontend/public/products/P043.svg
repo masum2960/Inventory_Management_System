@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Whiteboard 120x90cm product illustration">
+  <title>Whiteboard 120x90cm</title>
+  <desc>Gold outline illustration for P043 Whiteboard 120x90cm.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="61" y="66" width="278" height="196" rx="8" fill="none"/>
+<path d="M173 264 L173 282"/>
+<path d="M227 264 L227 282"/>
+<path d="M148 285 L253 285"/>
+<path d="M92 185L131 141L171 170L226 110"/>
+<circle cx="227" cy="112" r="7" fill="none"/>
+<path d="M246 222 L306 222" stroke-width="5"/>
+  </g>
+</svg>

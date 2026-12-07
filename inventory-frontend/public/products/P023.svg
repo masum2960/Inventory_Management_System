@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="HDMI Cable 2m product illustration">
+  <title>HDMI Cable 2m</title>
+  <desc>Gold outline illustration for P023 HDMI Cable 2m.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M117 140 C124 80 250 72 286 127 C337 204 222 268 140 218 C89 187 112 144 159 150" stroke-width="10"/>
+<path d="M117 140C102 155 109 176 129 180" stroke-width="5"/>
+<path d="M72 121H118L127 142L118 163H72Z"/>
+<path d="M281 122H327L336 143L327 164H281Z"/>
+  </g>
+</svg>

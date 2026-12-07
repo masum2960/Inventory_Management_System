@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Address Labels 14 per Sheet product illustration">
+  <title>Address Labels 14 per Sheet</title>
+  <desc>Gold outline illustration for P081 Address Labels 14 per Sheet.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="108" y="75" width="184" height="211" rx="6" fill="none"/>
+<rect x="124" y="98" width="63" height="31" rx="5" fill="none" stroke-width="3"/>
+<rect x="210" y="98" width="63" height="31" rx="5" fill="none" stroke-width="3"/>
+<rect x="124" y="151" width="63" height="31" rx="5" fill="none" stroke-width="3"/>
+<rect x="210" y="151" width="63" height="31" rx="5" fill="none" stroke-width="3"/>
+<rect x="124" y="204" width="63" height="31" rx="5" fill="none" stroke-width="3"/>
+<rect x="210" y="204" width="63" height="31" rx="5" fill="none" stroke-width="3"/>
+  </g>
+</svg>

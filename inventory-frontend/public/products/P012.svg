@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="External SSD 500GB product illustration">
+  <title>External SSD 500GB</title>
+  <desc>Gold outline illustration for P012 External SSD 500GB.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="103" y="119" width="194" height="121" rx="15" fill="none"/>
+<rect x="125" y="141" width="151" height="60" rx="8" fill="none" stroke-width="4"/>
+<text x="201" y="185" text-anchor="middle" stroke="none" fill="#bb7a23" font-family="Arial, sans-serif" font-size="26" font-weight="bold">SSD</text>
+  </g>
+</svg>

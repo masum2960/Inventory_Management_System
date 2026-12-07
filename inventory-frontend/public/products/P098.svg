@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Disposable Cups 50 Pack product illustration">
+  <title>Disposable Cups 50 Pack</title>
+  <desc>Gold outline illustration for P098 Disposable Cups 50 Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M102 121H213L197 267H117Z"/>
+<path d="M221 107H303L290 266H238Z"/>
+<ellipse cx="157" cy="121" rx="55" ry="17" fill="none"/>
+<ellipse cx="262" cy="107" rx="41" ry="14" fill="none"/>
+  </g>
+</svg>

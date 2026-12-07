@@ -1,12 +1,13 @@
 
 import { Component, OnInit, ChangeDetectorRef, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../services/auth';
 
 @Component({
   selector: 'app-products',
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './products.html',
   styleUrl: './products.css'
 })
@@ -76,7 +77,35 @@ export class Products implements OnInit {
     private http: HttpClient,
     public auth: Auth,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
+
+  // Use locally saved photos, otherwise the category illustration.
+
+  getProductImage(product: any): string {
+    const id = String(product?.product_id ?? '').trim();
+    const number = Number(id.slice(1));
+
+    if (/^P\d{3}$/.test(id) && number >= 1 && number <= 100) {
+      return `/products/${id}.svg`;
+    }
+
+    return '/products/fallback-default.svg';
+  }
+
+  getProductStockStatus(product: any): 'ok' | 'low' | 'out' {
+    const quantity = Number(product?.stock?.quantity ?? 0);
+    const minimum = Number(
+      product?.stock?.minimum_level ??
+      product?.stock?.min_level ??
+      product?.stock?.reorder_level ??
+      product?.reorder_level ??
+      0
+    );
+
+    if (quantity <= 0) return 'out';
+    if (minimum > 0 && quantity <= minimum) return 'low';
+    return 'ok';
+  }
 
   ngOnInit() {
     if (this.stockProductId) {
@@ -322,7 +351,7 @@ export class Products implements OnInit {
 
     this.http.put<any>(
       '/api/v1.0/products/' +
-        encodeURIComponent(this.editingProductId),
+      encodeURIComponent(this.editingProductId),
       data,
       { headers: this.auth.getAuthHeaders() }
     ).subscribe({
@@ -360,7 +389,7 @@ export class Products implements OnInit {
 
     this.http.delete<any>(
       '/api/v1.0/products/' +
-        encodeURIComponent(product.product_id),
+      encodeURIComponent(product.product_id),
       { headers: this.auth.getAuthHeaders() }
     ).subscribe({
       next: () => {
@@ -463,8 +492,8 @@ export class Products implements OnInit {
         this.filteredProducts = Array.isArray(data)
           ? data
           : data.products ??
-            data.low_stock_products ??
-            [];
+          data.low_stock_products ??
+          [];
 
         this.cdr.markForCheck();
       },
@@ -523,8 +552,8 @@ export class Products implements OnInit {
 
     this.http.put<any>(
       '/api/v1.0/products/' +
-        encodeURIComponent(product.product_id) +
-        '/stock',
+      encodeURIComponent(product.product_id) +
+      '/stock',
       data,
       { headers: this.auth.getAuthHeaders() }
     ).subscribe({
@@ -568,8 +597,8 @@ export class Products implements OnInit {
 
     this.http.get<any>(
       '/api/v1.0/products/' +
-        encodeURIComponent(product.product_id) +
-        '/stock-movements?pn=1&ps=100',
+      encodeURIComponent(product.product_id) +
+      '/stock-movements?pn=1&ps=100',
       { headers: this.auth.getAuthHeaders() }
     ).subscribe({
       next: (data) => {

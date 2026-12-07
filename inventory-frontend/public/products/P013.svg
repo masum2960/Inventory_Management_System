@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="USB Flash Drive 64GB product illustration">
+  <title>USB Flash Drive 64GB</title>
+  <desc>Gold outline illustration for P013 USB Flash Drive 64GB.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="130" y="130" width="165" height="83" rx="15" fill="none"/>
+<rect x="91" y="145" width="41" height="53" rx="4" fill="none"/>
+<path d="M108 161 L108 174"/>
+<path d="M118 161 L118 174"/>
+<circle cx="272" cy="171" r="7" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Staples 26/6 Box of 5000 product illustration">
+  <title>Staples 26/6 Box of 5000</title>
+  <desc>Gold outline illustration for P061 Staples 26/6 Box of 5000.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="99" y="140" width="203" height="99" rx="9" fill="none"/>
+<path d="M129 202V178Q129 164 146 164H254Q271 164 271 178V202"/>
+<path d="M122 220 L282 220" stroke-width="4"/>
+  </g>
+</svg>

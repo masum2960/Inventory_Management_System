@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Noise Cancelling Headphones product illustration">
+  <title>Noise Cancelling Headphones</title>
+  <desc>Gold outline illustration for P011 Noise Cancelling Headphones.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M106 203 V162 Q106 65 200 65 Q294 65 294 162 V203"/>
+<rect x="94" y="172" width="42" height="78" rx="15" fill="none"/>
+<rect x="264" y="172" width="42" height="78" rx="15" fill="none"/>
+<path d="M135 233 Q135 268 168 270"/>
+<path d="M265 233 Q265 268 232 270"/>
+  </g>
+</svg>

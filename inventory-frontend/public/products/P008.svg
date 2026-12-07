@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Monitor Riser with Drawer product illustration">
+  <title>Monitor Riser with Drawer</title>
+  <desc>Gold outline illustration for P008 Monitor Riser with Drawer.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="99" y="84" width="202" height="139" rx="12" fill="none"/>
+<path d="M200 224 L200 259"/>
+<path d="M148 259 L252 259"/>
+<rect x="116" y="266" width="168" height="27" rx="3" fill="none"/>
+<circle cx="200" cy="278" r="3" fill="#bb7a23"/>
+  </g>
+</svg>

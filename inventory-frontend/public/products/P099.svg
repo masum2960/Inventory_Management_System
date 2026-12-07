@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Kettle 1.7L product illustration">
+  <title>Kettle 1.7L</title>
+  <desc>Gold outline illustration for P099 Kettle 1.7L.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138 114H251Q278 114 278 150L265 265H126L117 150Q117 114 138 114Z"/>
+<path d="M278 143H304Q345 146 340 200Q338 236 275 230"/>
+<path d="M140 114L123 89H235L254 114"/>
+<path d="M173 88 L199 72"/>
+<path d="M145 203 L247 203"/>
+<circle cx="216" cy="247" r="4" fill="#bb7a23"/>
+  </g>
+</svg>

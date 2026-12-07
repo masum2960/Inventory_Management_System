@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="USB Desk Fan product illustration">
+  <title>USB Desk Fan</title>
+  <desc>Gold outline illustration for P100 USB Desk Fan.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="200" cy="157" r="95" fill="none"/>
+<circle cx="200" cy="157" r="17" fill="none"/>
+<path d="M200 141Q178 91 191 80Q250 79 223 146"/>
+<path d="M219 157Q271 142 289 163Q278 219 214 177"/>
+<path d="M186 170Q174 232 151 232Q102 201 184 147"/>
+<path d="M200 252 L200 276"/>
+<path d="M144 285 L256 285"/>
+  </g>
+</svg>

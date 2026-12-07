@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Cork Noticeboard 90x60cm product illustration">
+  <title>Cork Noticeboard 90x60cm</title>
+  <desc>Gold outline illustration for P044 Cork Noticeboard 90x60cm.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="61" y="66" width="278" height="196" rx="8" fill="none"/>
+<path d="M173 264 L173 282"/>
+<path d="M227 264 L227 282"/>
+<path d="M148 285 L253 285"/>
+<rect x="100" y="103" width="71" height="51" rx="5" fill="none" stroke-width="4"/>
+<rect x="207" y="144" width="72" height="61" rx="4" fill="none" stroke-width="4"/>
+<circle cx="135" cy="111" r="5" fill="#bb7a23"/>
+<circle cx="243" cy="152" r="5" fill="#bb7a23"/>
+  </g>
+</svg>

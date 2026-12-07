@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="A4 Ruled Notebooks 5 Pack product illustration">
+  <title>A4 Ruled Notebooks 5 Pack</title>
+  <desc>Gold outline illustration for P056 A4 Ruled Notebooks 5 Pack.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="91" y="70" width="219" height="212" rx="9" fill="none"/>
+<path d="M116 74 L116 279"/>
+<path d="M140 113 L285 113" stroke-width="3"/>
+<path d="M140 147 L285 147" stroke-width="3"/>
+<path d="M140 181 L285 181" stroke-width="3"/>
+<path d="M140 215 L285 215" stroke-width="3"/>
+<path d="M140 249 L285 249" stroke-width="3"/>
+<path d="M99 282 L113 295 H320 L310 282"/>
+  </g>
+</svg>

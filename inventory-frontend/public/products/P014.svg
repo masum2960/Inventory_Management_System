@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="SD Card 128GB product illustration">
+  <title>SD Card 128GB</title>
+  <desc>Gold outline illustration for P014 SD Card 128GB.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M139 96H260V273H140V125L160 96Z"/>
+<rect x="164" y="117" width="14" height="31" rx="3" fill="none"/>
+<rect x="186" y="117" width="14" height="31" rx="3" fill="none"/>
+<rect x="208" y="117" width="14" height="31" rx="3" fill="none"/>
+<rect x="230" y="117" width="14" height="31" rx="3" fill="none"/>
+<text x="200" y="231" text-anchor="middle" stroke="none" fill="#bb7a23" font-family="Arial, sans-serif" font-size="28" font-weight="bold">SD</text>
+  </g>
+</svg>

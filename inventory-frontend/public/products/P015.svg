@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-label="Laptop Sleeve 15 inch product illustration">
+  <title>Laptop Sleeve 15 inch</title>
+  <desc>Gold outline illustration for P015 Laptop Sleeve 15 inch.</desc>
+  <rect width="400" height="350" rx="18" fill="#fef7ee"/>
+  <circle cx="350" cy="38" r="96" fill="#bb7a23" opacity=".06"/>
+  <circle cx="55" cy="310" r="110" fill="#bb7a23" opacity=".05"/>
+  <g fill="none" stroke="#bb7a23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="88" y="102" width="224" height="156" rx="17" fill="none"/>
+<path d="M89 144H311"/>
+<rect x="128" y="161" width="144" height="65" rx="6" fill="none" stroke-width="4"/>
+<path d="M174 103H227" stroke-width="5"/>
+  </g>
+</svg>
