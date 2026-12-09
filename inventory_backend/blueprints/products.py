@@ -3,9 +3,9 @@ from flask import Blueprint, request, jsonify, make_response
 from datetime import datetime, timezone
 from bson import ObjectId
 
-from inventory_backend.extensions import products
-from inventory_backend.decorators import token_required, role_required
-from inventory_backend.helpers import convert_object_ids
+from extensions import products
+from decorators import token_required, role_required
+from helpers import convert_object_ids
 
 products_bp = Blueprint("products", __name__)
 

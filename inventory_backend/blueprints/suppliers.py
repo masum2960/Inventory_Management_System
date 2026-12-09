@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, make_response, request
-from inventory_backend.extensions import suppliers
-from inventory_backend.helpers import convert_object_ids
-from inventory_backend.decorators import role_required
+from extensions import suppliers
+from helpers import convert_object_ids
+from decorators import role_required
 
 suppliers_bp = Blueprint("suppliers", __name__)
 

@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 import jwt
 import uuid
 
-from inventory_backend.extensions import users, token_blocklist
-from inventory_backend.config import SECRET_KEY
-from inventory_backend.decorators import token_required
+from extensions import users, token_blocklist
+from config import SECRET_KEY
+from decorators import token_required
 
 auth_bp = Blueprint("auth", __name__)
 

@@ -4,8 +4,8 @@ from flask import request, jsonify, make_response
 from werkzeug.security import check_password_hash
 import jwt
 
-from inventory_backend.extensions import users, token_blocklist
-from inventory_backend.config import SECRET_KEY
+from extensions import users, token_blocklist
+from config import SECRET_KEY
 
 
 def token_required(f):

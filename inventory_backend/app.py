@@ -5,13 +5,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from flask import Flask, make_response
-from inventory_backend.config import SECRET_KEY
+from config import SECRET_KEY
 
-from inventory_backend.blueprints.auth import auth_bp
-from inventory_backend.blueprints.products import products_bp
-from inventory_backend.blueprints.categories import categories_bp
-from inventory_backend.blueprints.suppliers import suppliers_bp
-from inventory_backend.blueprints.users import users_bp
+from blueprints.auth import auth_bp
+from blueprints.products import products_bp
+from blueprints.categories import categories_bp
+from blueprints.suppliers import suppliers_bp
+from blueprints.users import users_bp
 
 
 app = Flask(__name__)

@@ -1,8 +1,8 @@
 
 from flask import Blueprint, jsonify, make_response, request
-from inventory_backend.extensions import categories
-from inventory_backend.helpers import convert_object_ids
-from inventory_backend.decorators import role_required
+from extensions import categories
+from helpers import convert_object_ids
+from decorators import role_required
 
 categories_bp = Blueprint("categories", __name__)
 
