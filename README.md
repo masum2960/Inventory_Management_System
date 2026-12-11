@@ -6,6 +6,17 @@ InventoryHub is a full-stack web application for managing products, suppliers, c
 
 The Flask REST API was developed for Coursework 1 (CW1). Coursework 2 (CW2) extends the project with an Angular frontend that communicates with the existing backend and MongoDB database.
 
+## Quick links
+
+[Features](#features) · [Getting started](#getting-started) · [Demo administrator setup](#6-create-a-local-demo-administrator) · [API overview](#api-overview) · [Testing](#testing-and-production-build) · [Documentation](#compodoc-documentation)
+
+| Local service | Address |
+| --- | --- |
+| Angular application | [localhost:4200](http://localhost:4200) |
+| Flask REST API | [127.0.0.1:5001](http://127.0.0.1:5001) |
+| MongoDB | `mongodb://localhost:27017` |
+| Compodoc (when running) | [localhost:8080](http://localhost:8080) |
+
 ## Features
 
 | Area | Functionality |
@@ -158,7 +169,43 @@ npm.cmd start
 
 Open [http://localhost:4200](http://localhost:4200) in your browser. The Angular development server uses the configured `proxy.conf.json` to forward `/api` requests to Flask on port 5001.
 
-Sign in using an existing demonstration account, or use the registration page to create a new staff account. Administrator access requires an authorised administrator account. Do not use real or reused passwords for the sample accounts.
+### 6. Create a local demo administrator
+
+A fresh installation can be demonstrated without knowing the original developer's login details. The supplied dataset contains password hashes, not a list of plaintext passwords. No shared administrator password is published in this repository.
+
+**Register a test account** using the registration page at [http://localhost:4200](http://localhost:4200). For a fresh local database, use the following example details:
+
+| Field | Value |
+| --- | --- |
+| User ID | `DEMO-ADMIN` |
+| Full name | Demo Administrator |
+| Email | `demo.admin@example.com` |
+| Password | Choose a unique, local-only password (at least 8 characters) |
+| Confirm password | Enter the same password |
+
+If the ID or email is already in use, choose a different one and adjust the command below accordingly. New accounts are registered as `staff` by design.
+
+**Enable administrator access on your own local demonstration database only.** After registration succeeds, open a third PowerShell terminal in the main project directory, then run:
+
+```powershell
+cd inventory_backend
+..\.venv\Scripts\python.exe -c "from pymongo import MongoClient; db=MongoClient('mongodb://localhost:27017')['inventory_management']; result=db.users.update_one({'user_id':'DEMO-ADMIN','email':'demo.admin@example.com'},{'`$set':{'role':'admin'}}); print('Accounts matched:', result.matched_count)"
+```
+
+> The expected output is `Accounts matched: 1`. If it reports `0`, verify that registration succeeded and that the ID and email match. This command changes only the role of the specified existing account; it does not create an account, reveal a password or modify other users. Use it only on a database you own or administer. Do not enable unrestricted administrator registration in the application.
+
+**Alternative using MongoDB Compass:** Connect to `mongodb://localhost:27017`, open `inventory_management` → `users`, find the newly registered demo account by its `user_id` and email, edit its `role` field from `staff` to `admin`, and save the document. This has the same effect as the command above; use either method, not both.
+
+Return to the application and log in with:
+
+| Credential | Value |
+| --- | --- |
+| Username | `DEMO-ADMIN` (or the ID you registered) |
+| Password | The password you chose during registration |
+
+If already signed in, log out and sign in again so the frontend receives the updated role. The administrator can then access the Users page and perform authorised inventory management operations. To demonstrate staff permissions, register a separate account and leave its role unchanged.
+
+**Important:** Import the sample dataset before registering the demo account. Do not rerun `import_data.py` after adding accounts or other records without reviewing its existing-ID checks and backing up your data. Never use a real or reused password for a demonstration account.
 
 ## Application architecture
 
@@ -250,7 +297,7 @@ Open [http://localhost:8080](http://localhost:8080) and select **Documentation c
 
 ## Repository and development notes
 
-Keep `.env`, Python virtual environments, `__pycache__`, `node_modules`, Angular caches, build output and large submission archives out of Git. Add `.venv/` to the root `.gitignore` before staging changes if a local virtual environment is created. The included dataset is intended for demonstration; do not publish real customer information or passwords reused on other systems.
+Keep `.env`, Python virtual environments, `__pycache__`, `node_modules`, Angular caches, build output and large submission archives out of Git. Add `.venv/` to the root `.gitignore` before staging changes if a local virtual environment is created. The included dataset is intended for demonstration; do not publish real customer information, real password hashes, reused passwords or private credentials. If any credential was previously committed, rotate it and review the repository history.
 
 ## Project reflection
 
